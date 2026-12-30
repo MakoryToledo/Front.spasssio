@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>SPASSSIO - Blogs y Artículos</title>
+    <!-- FontAwesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Enlace al archivo CSS independiente -->
+    <link rel="stylesheet" href="css/blogs.css">
+    <link rel="stylesheet" href="css/paleta.css">
+</head>
+<body>
+
+    <!-- CONTENEDOR PRINCIPAL QUE EL SCRIPT DE FETCH BUSCA Y EXTRAE -->
+    <div class="content-container">
+
+        <!-- ENCABEZADO DE LA VISTA: Título a la izquierda y Botón de 3 puntos a la derecha -->
+        <div class="timer-top-bar blogs-header-bar">
+            <div class="header-left-group">
+                <a href="index.html" class="btn-back-link">
+                    <i class="fa-solid fa-arrow-left"></i> Volver al Inicio
+                </a>
+                <h1 class="page-title-center">Nuestros Blogs</h1>
+            </div>
+
+            <!-- Menú de 3 puntos posicionado a la derecha con las 4 opciones solicitadas -->
+            <div class="top-menu-container">
+                <button class="btn-three-dots-top" id="btnTopMenuToggle" title="Opciones">
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                </button>
+                <div class="dropdown-menu-top" id="topDropdownMenu">
+                    <a href="blogs_info.html?blog=tips"><i class="fa-solid fa-lightbulb"></i> Tips</a>
+                    <a href="blogs_info.html?blog=algo-mas"><i class="fa-solid fa-plus-circle"></i> Algo más</a>
+                    <a href="blogs_info.html?blog=motivacion"><i class="fa-solid fa-fire"></i> Motivación</a>
+                    <a href="blogs_info.html?blog=enterate"><i class="fa-solid fa-bullhorn"></i> Entérate</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENEDOR PRINCIPAL DE LOS BLOGS -->
+        <div class="blogs-grid-container">
+            
+            <!-- Blog Card 1 -->
+            <article class="blog-card">
+                <div class="blog-image-wrapper">
+                    <img src="img/tono.jpeg" alt="Alimentación y bienestar" class="blog-img">
+                    <span class="blog-tag">Nutrición</span>
+                </div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span><i class="fa-regular fa-calendar"></i> 16 Nov 2026</span>
+                        <span><i class="fa-regular fa-clock"></i> 4 min de lectura</span>
+                    </div>
+                    <h3>Claves para acelerar tu metabolismo de forma natural</h3>
+                    <p>Descubre cómo combinar una correcta hidratación, alimentos de calidad y descanso adecuado para potenciar tu quema de grasa diaria.</p>
+                    
+                    <!-- Botón estilizado en lugar de las letras azules -->
+                    <div class="blog-action-wrapper">
+                        <a href="blogs_info.html?blog=algo-mas" class="btn-read-article">
+                            Leer artículo <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Blog Card 2 -->
+            <article class="blog-card">
+                <div class="blog-image-wrapper">
+                    <img src="img/cardio.jpeg" alt="Entrenamiento cardiovascular" class="blog-img">
+                    <span class="blog-tag">Entrenamiento</span>
+                </div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span><i class="fa-regular fa-calendar"></i> 14 Nov 2026</span>
+                        <span><i class="fa-regular fa-clock"></i> 6 min de lectura</span>
+                    </div>
+                    <h3>Cardio vs Tono Muscular: ¿Cuál elegir primero?</h3>
+                    <p>Analizamos las ventajas de estructurar tus sesiones de entrenamiento combinando fuerza y resistencia cardiovascular para obtener resultados óptimos.</p>
+                    
+                    <!-- Botón estilizado en lugar de las letras azules -->
+                    <div class="blog-action-wrapper">
+                        <a href="blogs_info.html?blog=tips" class="btn-read-article">
+                            Leer artículo <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+    </div>
+    <script src="js/blogs.js"></script>
+</body>
+</html>

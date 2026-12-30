@@ -1,0 +1,129 @@
+/* ==========================================
+   1. ANIMACIÓN DEL MENÚ LATERAL EN MÓVIL
+   ========================================== */
+@media (max-width: 480px) {
+    aside {
+        position: fixed;
+        left: -80px;
+        height: 100%;
+        width: 80px !important;
+        /* Transición suave al deslizarse */
+        transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+
+    aside.active {
+        left: 0 !important;
+    }
+
+    .sidebar-overlay {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .sidebar-overlay.active {
+        display: block !important;
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+/* ==========================================
+   2. PANTALLA DE CARGA (SPINNER / RUEDITA)
+   ========================================== */
+.spa-loader-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(3px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.spa-loader-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.spinner-wheel {
+    width: 45px;
+    height: 45px;
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    border-top-color: #38bdf8;
+    border-radius: 50%;
+    animation: spinLoader 0.8s linear infinite;
+}
+
+.loading-text {
+    margin-top: 12px;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+@keyframes spinLoader {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Animación de entrada suave para el contenido al cambiar de vista */
+@keyframes fadeInContent {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content-container {
+    animation: fadeInContent 0.35s ease forwards;
+    position: relative;
+}
+
+/* Evita que los títulos largos se recorten en tarjetas y pantallas pequeñas. */
+.content-container h1,
+.content-container h2,
+.content-container h3,
+.content-container h4,
+.content-container .page-title,
+.content-container .page-title-center {
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal !important;
+    overflow: visible !important;
+    overflow-wrap: anywhere;
+    text-overflow: clip !important;
+    line-height: 1.25;
+}
+
+.back-view-btn[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 640px) {
+    .timer-top-bar,
+    .blogs-header-bar {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        row-gap: 12px;
+    }
+
+    .timer-top-bar .page-title-center {
+        flex: 1 1 100%;
+        order: 3;
+    }
+}

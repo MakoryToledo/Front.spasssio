@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>SPASSSIO - Temporizador de Rutina</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/timer.css">
+    <link rel="stylesheet" href="css/paleta.css">
+</head>
+<body>
+    <div class="cardio-intro-overlay" id="hybridIntroOverlay" role="dialog" aria-modal="true" aria-labelledby="hybridWarningTitle">
+        <section class="cardio-intro-modal">
+            <div class="intro-badge"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Preparación de Sesión</div>
+            <h2 id="hybridWarningTitle">Progresión de Intensidad</h2>
+            <p class="intro-subtitle">Esta sesión está diseñada para <strong>aumentar gradualmente tu frecuencia cardíaca</strong> bloque tras bloque. Mantén un ritmo constante y controla tu respiración.</p>
+            <div class="intro-chart-box">
+                <div class="intro-chart-header"><span><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i> Curva de esfuerzo estimado</span><small>Baja → Alta</small></div>
+                <svg viewBox="0 0 360 110" class="intro-progression-svg" role="img" aria-label="Curva ascendente de esfuerzo"><path d="M20 85 Q80 82 120 65 T220 40 T300 22 L340 28" fill="none" stroke="#0EA5E9" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="85" r="5" fill="#0EA5E9"/><circle cx="120" cy="65" r="5" fill="#0EA5E9"/><circle cx="220" cy="40" r="5" fill="#0EA5E9"/><circle cx="300" cy="22" r="6" fill="#38BDF8"/></svg>
+                <div class="intro-chart-labels"><span>Inicio (Baja)</span><span>Activación</span><span>Moderada</span><span>Pico Máximo</span></div>
+            </div>
+            <div class="safety-warning-box"><span class="warning-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span><div class="warning-text"><strong>¡Escucha a tu cuerpo!</strong><p>Si presentas <span class="alerta-destacado">mareos, visión borrosa, dolor o presión en el pecho, náuseas o falta de aire extrema</span>, suspende el ejercicio de inmediato, toma asiento e hidrátate.</p></div></div>
+            <div class="intro-actions"><a href="rutinas.html" class="btn-intro-cancel" data-target="rutinas">Volver</a><button type="button" class="btn-intro-accept" id="hybridAcceptIntro">Entendido, continuar →</button></div>
+        </section>
+    </div>
+<div class="content-container hybrid-player" data-hybrid-player data-duration="40" data-exercises="Jumping Jacks Dinámicos|Rodillas al Pecho|Skater Jumps|Sentadilla con Salto|Mountain Climbers">
+    <header class="hybrid-topbar">
+        <a href="rutinas.html" class="hybrid-back-link" data-target="rutinas"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver</a>
+        <h1 class="hybrid-page-title">Cardio</h1>
+        <span class="hybrid-kcal-pill"><i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i> ~180 kcal</span>
+    </header>
+
+    <main class="timer-main-card hybrid-player-card">
+        <section class="hybrid-progress-summary" aria-label="Progreso del entrenamiento">
+            <div class="hybrid-total-time"><span>Tiempo total:</span><strong id="hybridTotalTime">00:40</strong></div>
+            <div class="hybrid-progress-center"><span class="hybrid-stage-badge" id="hybridStageBadge"><span id="hybridStageText">ETAPA 1: CALENTAMIENTO</span></span><strong id="hybridBlockLabel">BLOQUE 1 • JUMPING JACKS DINÁMICOS</strong><small id="hybridRoundLabel">Ronda 1 de 3</small></div>
+            <span class="hybrid-progress-spacer" aria-hidden="true"></span>
+        </section>
+        <div class="hybrid-segment-grid" aria-label="Cinco etapas de la rutina">
+            <div class="hybrid-segment is-active" data-hybrid-segment><span class="hybrid-segment-bar"></span><small class="hybrid-stage-label">Calentamiento</small></div>
+            <div class="hybrid-segment" data-hybrid-segment><span class="hybrid-segment-bar"></span><small class="hybrid-stage-label"></small></div>
+            <div class="hybrid-segment" data-hybrid-segment><span class="hybrid-segment-bar"></span><small class="hybrid-stage-label"></small></div>
+            <div class="hybrid-segment" data-hybrid-segment><span class="hybrid-segment-bar"></span><small class="hybrid-stage-label"></small></div>
+            <div class="hybrid-segment" data-hybrid-segment><span class="hybrid-segment-bar"></span><small class="hybrid-stage-label"></small></div>
+        </div>
+        <div class="hybrid-player-grid">
+            <section class="hybrid-visual-column" aria-label="Vista del ejercicio">
+                <div class="hybrid-exercise-visual"><svg viewBox="0 0 180 180" class="workout-svg" aria-label="Persona haciendo ejercicio">
+                        <!-- Cuello -->
+                        <rect x="85" y="44" width="10" height="10" rx="3" fill="#e0b193" />
+                        
+                        <!-- Cabeza (Piel) -->
+                        <circle cx="90" cy="34" r="13" fill="#ecc0a3" />
+                        <!-- Cabello azul oscuro -->
+                        <path d="M 77,33 A 13,13 0 0 1 103,33 C 103,26 98,21 90,21 C 82,21 77,26 77,33 Z" fill="#172554" />
+
+                        <!-- Brazos extendidos (Piel) -->
+                        <rect x="26" y="55" width="128" height="7" rx="3.5" fill="#ecc0a3" />
+                        <!-- Manos -->
+                        <circle cx="25" cy="58.5" r="4" fill="#ecc0a3" />
+                        <circle cx="155" cy="58.5" r="4" fill="#ecc0a3" />
+
+                        <!-- Camiseta naranja (Torso y mangas) -->
+                        <path d="M 62,53 L 118,53 L 118,65 L 106,65 L 106,96 L 74,96 L 74,65 L 62,65 Z" fill="#d97724" />
+                        <!-- Sombra sutil en el costado de la camiseta -->
+                        <path d="M 90,53 L 118,53 L 118,65 L 106,65 L 106,96 L 90,96 Z" fill="#c26318" opacity="0.45" />
+
+                        <!-- Piernas (Piel) -->
+                        <polygon points="75,126 85,126 83,162 74,162" fill="#ecc0a3" />
+                        <polygon points="95,126 105,126 113,162 104,162" fill="#e0b193" />
+
+                        <!-- Short azul marino -->
+                        <polygon points="74,96 106,96 112,130 98,130 90,111 82,130 68,130" fill="#172554" />
+
+                        <!-- Tenis / Zapatos -->
+                        <path d="M 66,162 C 66,159 71,158 76,158 L 83,158 L 83,164 L 66,164 Z" fill="#172554" />
+                        <path d="M 104,158 L 111,158 C 116,158 121,159 121,162 L 121,164 L 104,164 Z" fill="#172554" />
+                    </svg><div class="hybrid-intensity"><span class="hybrid-intensity-track"><span id="hybridIntensityFill"></span></span><small id="hybridIntensityLabel">Intensidad baja</small></div></div>
+            </section>
+            <section class="hybrid-timer-column" aria-label="Temporizador e intensidad">
+                <h2 id="hybridExerciseTitle">Jumping Jacks Dinámicos</h2>
+                <p class="hybrid-exercise-subtitle">Fase inicial de activación</p>
+                <div class="hybrid-clock" role="timer" aria-live="off">
+                    <svg viewBox="0 0 145 145" aria-hidden="true"><circle class="hybrid-ring-track" cx="72.5" cy="72.5" r="65"/><circle class="hybrid-ring-progress" id="hybridClockRing" cx="72.5" cy="72.5" r="65"/></svg>
+                    <div class="hybrid-clock-copy"><strong id="hybridClockText">00:40</strong><small id="hybridSecondsLabel">40 Seg</small></div>
+                </div>
+            </section>
+        </div>
+        <div class="hybrid-controls">
+            <div class="hybrid-control-item"><button type="button" class="hybrid-round-button" id="hybridPrevButton" aria-label="Ejercicio anterior">⏮</button><span>Anterior</span></div>
+            <div class="hybrid-play-group"><button type="button" class="hybrid-play-button" id="hybridPlayButton" aria-label="Iniciar ejercicio"><i class="fa-solid fa-play" id="hybridPlayIcon" aria-hidden="true"></i></button><span id="hybridPlayLabel">Iniciar</span></div>
+            <div class="hybrid-control-item"><button type="button" class="hybrid-reset-button" id="hybridRestartButton" aria-label="Reiniciar ejercicio">↻</button><span>Reiniciar</span></div>
+            <div class="hybrid-control-item"><button type="button" class="hybrid-round-button" id="hybridNextButton" aria-label="Siguiente ejercicio">⏭</button><span>Siguiente</span></div>
+        </div>
+    </main>
+    <aside class="soundcloud-card" aria-label="Reproductor de audio de SoundCloud">
+        <button class="soundcloud-play" type="button" aria-label="Reproducir Rutina ejercicio 2"><i class="fa-solid fa-play" aria-hidden="true"></i></button>
+        <div class="soundcloud-track"><div class="soundcloud-title"><strong>Rutina ejercicio 2</strong><span>• VICTOR ZARRAGA</span></div><div class="soundcloud-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <time class="soundcloud-time">23:54</time><div class="soundcloud-brand"><i class="fa-brands fa-soundcloud" aria-hidden="true"></i> SoundCloud</div>
+    </aside>
+</div>
+<script src="js/timer.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>SPASSSIO - Detalle de Rutina y Timer</title>
+    <!-- FontAwesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Enlace al CSS independiente -->
+    <link rel="stylesheet" href="css/detalle-rutina.css">
+    <link rel="stylesheet" href="css/paleta.css">
+</head>
+<body>
+
+    <!-- CONTENEDOR PRINCIPAL QUE EL SCRIPT DE FETCH BUSCA Y EXTRAE -->
+    <div class="content-container">
+
+        <!-- ENCABEZADO DE LA VISTA -->
+        <div class="routine-detail-header">
+            <div>
+                <h1 class="page-title">Rutina de Tono Muscular</h1>
+                <p class="routine-subtitle">Enfoque: Fuerza e Hipertrofia • Nivel Intermedio</p>
+            </div>
+            <div class="timer-mini-badge" id="timerBadge">
+                <i class="fa-solid fa-stopwatch"></i> <span id="timerDisplay">00:00</span>
+            </div>
+        </div>
+
+        <!-- CONTENEDOR PRINCIPAL EN DOS COLUMNAS -->
+        <div class="routine-workspace">
+
+            <!-- COLUMNA IZQUIERDA: LISTA DE EJERCICIOS -->
+            <div class="exercises-list-container">
+                <h2>Ejercicios de la Sesión</h2>
+                
+                <div class="exercise-item">
+                    <div class="ex-number">1</div>
+                    <div class="ex-info">
+                        <h4>Sentadilla Libre con Barra</h4>
+                        <p>4 Series • 10-12 Repeticiones • 90s Descanso</p>
+                    </div>
+                    <button class="ex-check-btn"><i class="fa-solid fa-check"></i></button>
+                </div>
+
+                <div class="exercise-item">
+                    <div class="ex-number">2</div>
+                    <div class="ex-info">
+                        <h4>Press de Banca Plano</h4>
+                        <p>4 Series • 10 Repeticiones • 90s Descanso</p>
+                    </div>
+                    <button class="ex-check-btn"><i class="fa-solid fa-check"></i></button>
+                </div>
+
+                <div class="exercise-item">
+                    <div class="ex-number">3</div>
+                    <div class="ex-info">
+                        <h4>Remo con Barra o Mancuerna</h4>
+                        <p>3 Series • 12 Repeticiones • 60s Descanso</p>
+                    </div>
+                    <button class="ex-check-btn"><i class="fa-solid fa-check"></i></button>
+                </div>
+
+                <div class="exercise-item">
+                    <div class="ex-number">4</div>
+                    <div class="ex-info">
+                        <h4>Curl de Bíceps y Extensión de Tríceps</h4>
+                        <p>3 Series • 15 Repeticiones • 45s Descanso</p>
+                    </div>
+                    <button class="ex-check-btn"><i class="fa-solid fa-check"></i></button>
+                </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: EL TIMER / CRONÓMETRO INTERACTIVO -->
+            <div class="timer-card-panel">
+                <div class="timer-card-header">
+                    <i class="fa-solid fa-stopwatch-20"></i>
+                    <h3>Temporizador de Descanso</h3>
+                </div>
+
+                <div class="timer-clock-box">
+                    <h2 id="mainTimerDisplay">01:30</h2>
+                    <p id="timerStatus">Listo para iniciar</p>
+                </div>
+
+                <div class="timer-controls">
+                    <button class="timer-btn btn-start" id="btnStartTimer"><i class="fa-solid fa-play"></i> Iniciar</button>
+                    <button class="timer-btn btn-pause" id="btnPauseTimer"><i class="fa-solid fa-pause"></i> Pausar</button>
+                    <button class="timer-btn btn-reset" id="btnResetTimer"><i class="fa-solid fa-rotate-right"></i> Reiniciar (90s)</button>
+                </div>
+
+                <div class="timer-presets">
+                    <button class="preset-btn" data-time="30">30s</button>
+                    <button class="preset-btn" data-time="60">60s</button>
+                    <button class="preset-btn" data-time="90">90s</button>
+                    <button class="preset-btn" data-time="120">120s</button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

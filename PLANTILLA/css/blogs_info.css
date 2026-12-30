@@ -1,0 +1,323 @@
+/* ==========================================
+   1. ESTILOS DE PÁGINA INDEPENDIENTE
+   ========================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body.standalone-blog-page {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #0f254a 0%, #071124 65%, #050c1a 100%);
+    color: #f8fafc;
+    -webkit-font-smoothing: antialiased;
+}
+
+:is(body.standalone-blog-page, h1, h2, h3, h4, h5, h6, p, a, span, button, input, select, textarea, label, li, td, th):not(i):not(.fa):not(.fas):not(.far):not(.fab):not(.bi):not([class*="fa-"]):not([class*="bi-"]):not([class*="icon"]) {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+a,
+button {
+    cursor: pointer;
+}
+
+.article-page-shell {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 28px 20px 56px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* ==========================================
+   2. ENCABEZADO: REGRESAR Y 3 PUNTOS
+   ========================================== */
+.article-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.btn-back-index {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background-color: rgba(30, 41, 59, 0.85);
+    border: 1px solid #334155;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-back-index:hover {
+    background-color: #1e293b;
+    border-color: #38bdf8;
+    color: #ffffff;
+    transform: translateX(-2px);
+}
+
+.more-options-wrapper {
+    position: relative;
+}
+
+.btn-three-dots {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background-color: rgba(30, 41, 59, 0.85);
+    border: 1px solid #334155;
+    color: #e2e8f0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-three-dots:hover {
+    background-color: #1e293b;
+    border-color: #38bdf8;
+    color: #38bdf8;
+}
+
+.three-dots-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 195px;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 6px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 100;
+}
+
+.three-dots-menu.open {
+    display: flex;
+}
+
+.dots-menu-item {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dots-menu-item:hover {
+    background-color: #1e293b;
+    color: #38bdf8;
+}
+
+/* ==========================================
+   3. TARJETA CENTRAL DEL ARTÍCULO
+   ========================================== */
+.article-center-card {
+    background: linear-gradient(135deg, #0b1d3a 0%, #17325c 100%);
+    border: 1px solid #1e293b;
+    border-radius: 24px;
+    padding: 40px 36px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+}
+
+.article-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.article-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background-color: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #38bdf8;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.article-read-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #94a3b8;
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+.article-title {
+    margin: 0;
+    max-width: 640px;
+    font-size: 1.9rem;
+    line-height: 1.25;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+}
+
+.article-lead {
+    margin: 0;
+    max-width: 580px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+}
+
+.article-divider {
+    width: 64px;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0284c7, #38bdf8);
+    margin: 4px 0;
+}
+
+.article-content {
+    max-width: 620px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.article-content p {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: #e2e8f0;
+}
+
+/* ==========================================
+   4. PIE DE LA TARJETA
+   ========================================== */
+.article-card-footer {
+    width: 100%;
+    max-width: 620px;
+    margin-top: 12px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(51, 65, 85, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.article-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+}
+
+.author-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background-color: rgba(2, 132, 199, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #38bdf8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.article-author strong {
+    display: block;
+    font-size: 0.9rem;
+    color: #ffffff;
+}
+
+.article-author small {
+    display: block;
+    font-size: 0.78rem;
+    color: #94a3b8;
+}
+
+.btn-return-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background-color: #0284c7;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-return-primary:hover {
+    background-color: #0369a1;
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   5. RESPONSIVE
+   ========================================== */
+@media (max-width: 640px) {
+    .article-page-shell {
+        padding: 20px 14px 40px 14px;
+    }
+
+    .article-center-card {
+        padding: 28px 20px;
+        border-radius: 20px;
+    }
+
+    .article-title {
+        font-size: 1.45rem;
+    }
+
+    .article-card-footer {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .article-author {
+        justify-content: center;
+    }
+
+    .btn-return-primary {
+        width: 100%;
+    }
+}
+@media (max-width: 768px) { .article-center-card, .article-content, .article-topbar { width: 100%; min-width: 0; } .article-content table { display: block; max-width: 100%; overflow-x: auto; } }

@@ -1,0 +1,434 @@
+/* ==========================================
+   1. CONFIGURACIÓN BASE
+   ========================================== */
+a, button {
+    cursor: pointer !important;
+}
+
+.timer-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.btn-back-link {
+    color: #94a3b8;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+}
+
+.btn-back-link:hover {
+    color: #ffffff;
+}
+
+.page-title-center {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.timer-badge-top {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    padding: 6px 14px;
+    border-radius: 20px;
+    color: #38bdf8;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+}
+
+/* ==========================================
+   2. TARJETA CENTRAL DEL CRONÓMETRO
+   ========================================== */
+.timer-main-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 22px;
+    padding: 45px 30px;
+    max-width: 650px;
+    margin: 0 auto;
+    box-shadow: 0 12px 32px rgba(20, 45, 78, 0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 30px;
+}
+
+.phase-indicator {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.phase-tag {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #38bdf8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.phase-indicator h3 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.big-clock-display {
+    font-size: 5.5rem;
+    font-weight: 900;
+    color: #142D4E;
+    letter-spacing: 3px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.timer-action-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.action-icon-btn {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    color: #94a3b8;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.2s ease;
+}
+
+.action-icon-btn:hover {
+    background-color: #334155;
+    color: #142D4E;
+}
+
+.action-play-btn {
+    background-color: #0284c7;
+    border: none;
+    color: #ffffff;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.action-play-btn:hover {
+    background-color: #0369a1;
+    transform: scale(1.05);
+}
+@media (max-width: 768px) { .timer-card-panel, .timer-clock-box { width: 100%; min-width: 0; } .timer-controls { flex-wrap: wrap; } .timer-controls button { min-height: 44px; } }
+
+/* Modal de advertencia oscuro para las vistas híbridas */
+.hybrid-player .cardio-intro-overlay { position: fixed; inset: 0; z-index: 1200; display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; background: rgba(6, 13, 28, .86); backdrop-filter: blur(6px); }
+.hybrid-player .cardio-intro-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.hybrid-player .cardio-intro-modal { width: min(100%, 540px); max-height: calc(100vh - 40px); overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 26px; border: 1px solid rgba(255,255,255,.1); border-radius: 20px; background: #0B192C; color: #FFFFFF; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+.hybrid-player .cardio-intro-modal h2 { margin: 0; color: #FFFFFF; font-size: 1.45rem; }
+.hybrid-player .cardio-intro-modal .intro-subtitle { margin: 0; color: #CBD5E1; line-height: 1.5; }
+.hybrid-player .cardio-intro-modal .intro-subtitle strong { color: #38BDF8; }
+.hybrid-player .cardio-intro-modal .intro-badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border: 1px solid rgba(56,189,248,.3); border-radius: 999px; background: rgba(14,165,233,.15); color: #38BDF8; }
+.hybrid-player .cardio-intro-modal .intro-chart-box { padding: 14px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: #071220; }
+.hybrid-player .intro-chart-header { display: flex; justify-content: space-between; gap: 8px; color: #E2E8F0; font-size: .82rem; }
+.hybrid-player .intro-chart-header small { color: #38BDF8; }
+.hybrid-player .intro-progression-svg { display: block; width: 100%; height: 86px; }
+.hybrid-player .intro-chart-labels { display: flex; justify-content: space-between; gap: 6px; color: #94A3B8; font-size: .68rem; }
+.hybrid-player .safety-warning-box { display: flex; gap: 10px; padding: 12px 14px; border: 1px solid #92400E; border-radius: 12px; background: rgba(245,158,11,.08); }
+.hybrid-player .warning-icon, .hybrid-player .warning-text strong { color: #F59E0B; }
+.hybrid-player .warning-text p { margin: 4px 0 0; color: #E2E8F0; font-size: .82rem; line-height: 1.45; }
+.hybrid-player .intro-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.hybrid-player .intro-actions .btn-intro-cancel, .hybrid-player .intro-actions .btn-intro-accept { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 16px; border-radius: 10px; color: #FFFFFF; text-decoration: none; font-weight: 700; }
+.hybrid-player .intro-actions .btn-intro-cancel { border: 1px solid rgba(255,255,255,.1); background: #1E293B; }
+.hybrid-player .intro-actions .btn-intro-accept { border: 0; background: #0EA5E9; }
+
+/* Layout híbrido de progreso, animación y temporizador */
+.hybrid-topbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; width: 100%; margin: 0 auto 18px; }
+.hybrid-back-link { justify-self: start; color: #142D4E; text-decoration: none; font-weight: 700; white-space: nowrap; }
+.hybrid-page-title { justify-self: center; margin: 0; color: #111827; text-align: center; font-size: 1.35rem; }
+.hybrid-kcal-pill { justify-self: end; padding: 9px 14px; border: 1px solid #E2E8F0; border-radius: 999px; background: #FFFFFF; color: #142D4E; font-weight: 700; white-space: nowrap; }
+body .hybrid-player .timer-main-card { display: flex; flex-direction: column; align-items: stretch; gap: 22px; width: 100%; max-width: 1140px; margin: 0 auto; padding: 26px; border: 1px solid #E2E8F0; border-radius: 20px; background: #FFFFFF; color: #111827; box-shadow: 0 8px 24px rgba(20,45,78,.08); text-align: left; }
+.hybrid-progress-summary { display: grid; grid-template-columns: 1fr minmax(0, 2fr) 1fr; align-items: center; gap: 12px; }
+.hybrid-total-time { color: #374151; font-weight: 600; white-space: nowrap; }
+.hybrid-total-time strong { color: #111827; font-variant-numeric: tabular-nums; }
+.hybrid-progress-center { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.hybrid-stage-badge { padding: 6px 12px; border-radius: 999px; background: #E0F2FE; color: #0369A1; font-size: .72rem; font-weight: 800; letter-spacing: .04em; }
+.hybrid-progress-center strong { color: #111827; font-size: .95rem; }
+.hybrid-progress-center small { color: #64748B; }
+.hybrid-segment-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.hybrid-segment { min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: 5px; }
+.hybrid-segment-bar { height: 8px; border-radius: 999px; background: #E2E8F0; }
+.hybrid-segment.is-active .hybrid-segment-bar, .hybrid-segment.is-complete .hybrid-segment-bar { background: #0EA5E9; }
+.hybrid-stage-label { min-height: 14px; color: #64748B; font-size: .62rem; text-align: center; }
+.hybrid-segment.is-active .hybrid-stage-label { color: #0369A1; font-weight: 800; }
+.hybrid-player-grid { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 28px; }
+.hybrid-visual-column { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.hybrid-exercise-visual { min-height: 250px; display: flex; align-items: center; justify-content: center; padding: 16px; border-radius: 16px; background: #F1F5F9; }
+.hybrid-exercise-visual .workout-svg { display: block; width: min(100%, 250px); max-height: 220px; height: auto; object-fit: contain; filter: none; }
+.hybrid-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; }
+.hybrid-round-button { width: 44px; height: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid #CBD5E1; border-radius: 50%; background: #FFFFFF; color: #142D4E; font-size: 1.15rem; }
+.hybrid-play-group { display: flex; flex-direction: column; align-items: center; gap: 5px; color: #374151; font-size: .76rem; }
+.hybrid-play-button { width: 58px; height: 58px; min-height: 58px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 50%; background: #142D4E; color: #FFFFFF; font-size: 1.2rem; }
+.hybrid-reset-button { min-height: 44px; padding: 0 14px; border: 1px solid #CBD5E1; border-radius: 999px; background: #FFFFFF; color: #142D4E; font-weight: 700; white-space: nowrap; }
+.hybrid-timer-column { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.hybrid-timer-column h2 { margin: 0; color: #111827; font-size: 1.35rem; }
+.hybrid-exercise-subtitle { margin: 0; color: #64748B; }
+.hybrid-clock { position: relative; width: 145px; height: 145px; margin: 4px auto; }
+.hybrid-clock svg { width: 145px; height: 145px; transform: rotate(-90deg); }
+.hybrid-ring-track, .hybrid-ring-progress { fill: none; stroke-width: 9; }
+.hybrid-ring-track { stroke: #E2E8F0; }
+.hybrid-ring-progress { stroke: #0EA5E9; stroke-linecap: round; transition: stroke-dashoffset .35s linear; }
+.hybrid-clock-copy { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.hybrid-clock-copy strong { color: #111827; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.hybrid-clock-copy small { color: #64748B; }
+.hybrid-intensity { align-self: flex-end; display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 4px; }
+.hybrid-intensity-track { width: 10px; height: 68px; display: flex; align-items: flex-end; overflow: hidden; border-radius: 999px; background: #142D4E; }
+.hybrid-intensity-track #hybridIntensityFill { display: block; width: 100%; height: 35%; border-radius: inherit; background: #0EA5E9; transition: height .25s ease; }
+.hybrid-intensity small { color: #475569; font-weight: 700; }
+@media (max-width: 768px) {
+  .hybrid-topbar { grid-template-columns: auto 1fr; row-gap: 10px; }
+  .hybrid-page-title { grid-column: 1 / -1; grid-row: 2; font-size: 1.15rem; }
+  .hybrid-kcal-pill { grid-column: 2; grid-row: 1; }
+  body .hybrid-player .timer-main-card { padding: 18px; }
+  .hybrid-progress-summary { grid-template-columns: 1fr; }
+  .hybrid-progress-spacer { display: none; }
+  .hybrid-total-time { text-align: center; }
+  .hybrid-player-grid { grid-template-columns: 1fr; gap: 22px; }
+  .hybrid-exercise-visual { min-height: 210px; }
+  .hybrid-controls { gap: 10px; }
+  .hybrid-intensity { align-self: center; }
+  .hybrid-player .intro-actions { flex-direction: column; }
+  .hybrid-player .intro-actions > * { width: 100%; }
+}
+
+/* Reproductor híbrido: header limpio, tarjeta en tres niveles y visor con intensidad integrada. */
+html, body { width: 100%; max-width: 100%; min-height: 100%; overflow-x: hidden; }
+body { min-height: 100vh; background: #F1F4F8; color: #111827; }
+.hybrid-player.content-container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 18px 0 32px; }
+.hybrid-topbar { grid-template-columns: 1fr auto 1fr; width: 100%; max-width: 1080px; margin: 0 auto 20px; padding: 12px 16px; }
+.hybrid-back-link { color: #3976AD; font-weight: 600; }
+.hybrid-page-title { color: #111827; font-size: 1.45rem; font-weight: 800; }
+.hybrid-kcal-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; background: #FFFFFF; color: #334155; font-size: .85rem; font-weight: 600; }
+body .hybrid-player .timer-main-card { width: 100%; max-width: 1080px; margin: 0 auto; padding: 28px 36px; gap: 0; border-radius: 22px; background: #FFFFFF; box-shadow: 0 12px 32px rgba(20,45,78,.06); }
+.hybrid-progress-summary { grid-template-columns: 1fr auto 1fr; align-items: center; margin-bottom: 10px; }
+.hybrid-total-time { display: flex; flex-direction: column; gap: 3px; color: #64748B; font-size: .78rem; }
+.hybrid-total-time strong { color: #111827; font-size: 1.05rem; font-weight: 800; }
+.hybrid-stage-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 18px; background: #E0F2FE; color: #0284C7; font-size: .82rem; letter-spacing: 0; }
+.hybrid-progress-center strong { color: #3976AD; font-size: .78rem; font-weight: 700; letter-spacing: .05em; }
+.hybrid-progress-center small { color: #64748B; font-size: .72rem; }
+.hybrid-segment-grid { gap: 10px; margin-bottom: 24px; }
+.hybrid-segment { align-items: center; }
+.hybrid-segment-bar { width: 100%; height: 6px; }
+.hybrid-stage-label { min-height: 14px; color: #475569; font-size: .72rem; text-transform: none; }
+.hybrid-player-grid { grid-template-columns: 1.15fr .85fr; gap: 36px; align-items: center; }
+.hybrid-visual-column { min-width: 0; }
+.hybrid-exercise-visual { position: relative; min-height: 270px; padding: 16px; border-radius: 16px; background: #F1F5F9; }
+.hybrid-exercise-visual .workout-svg { width: min(100%, 250px); max-height: 230px; object-fit: contain; }
+.hybrid-intensity { position: absolute; right: 16px; bottom: 14px; align-self: auto; align-items: center; gap: 0; margin: 0; background: transparent; }
+.hybrid-intensity-track { width: 10px; height: 64px; padding: 2px; border: 1px solid #CBD5E1; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,.05); }
+.hybrid-intensity-track #hybridIntensityFill { width: 100%; min-height: 0; }
+.hybrid-intensity small { margin-top: 5px; color: #1E293B; font-size: .72rem; font-weight: 700; white-space: nowrap; }
+.hybrid-timer-column { gap: 10px; }
+.hybrid-timer-column h2 { color: #111827; font-size: 1.65rem; font-weight: 800; }
+.hybrid-exercise-subtitle { margin-bottom: 14px; color: #64748B; font-size: .9rem; }
+.hybrid-clock, .hybrid-clock svg { width: 150px; height: 150px; }
+.hybrid-ring-track, .hybrid-ring-progress { stroke-width: 7; }
+.hybrid-clock-copy strong { color: #142D4E; font-size: 1.85rem; font-weight: 800; }
+.hybrid-clock-copy small { color: #64748B; font-size: .78rem; }
+.hybrid-controls { width: 100%; margin-top: 28px; padding-top: 20px; border-top: 1px solid #F1F5F9; gap: 22px; }
+.hybrid-round-button { width: 44px; height: 44px; min-width: 44px; min-height: 44px; border: 0; background: #F1F5F9; color: #334155; }
+.hybrid-play-group { color: #111827; font-size: .8rem; font-weight: 700; }
+.hybrid-play-button { width: 60px; height: 60px; min-width: 60px; min-height: 60px; background: #142D4E; color: #FFFFFF; box-shadow: 0 6px 16px rgba(20,45,78,.25); }
+.hybrid-reset-button { border: 0; background: transparent; color: #111827; font-size: .9rem; font-weight: 600; }
+
+@media (max-width: 768px) {
+    .hybrid-player.content-container { padding: 8px 16px 24px; }
+    .hybrid-topbar { grid-template-columns: 1fr 1fr; row-gap: 10px; padding: 12px 0; }
+    .hybrid-page-title { grid-column: 1 / -1; grid-row: 2; font-size: 1.15rem; }
+    .hybrid-kcal-pill { grid-column: 2; grid-row: 1; }
+    body .hybrid-player .timer-main-card { padding: 20px 16px; }
+    .hybrid-progress-summary { grid-template-columns: 1fr; gap: 10px; }
+    .hybrid-total-time { align-items: center; text-align: center; }
+    .hybrid-progress-center { grid-row: 1; }
+    .hybrid-player-grid { grid-template-columns: 1fr; gap: 24px; }
+    .hybrid-exercise-visual { min-height: 230px; }
+    .hybrid-exercise-visual .workout-svg { max-height: 200px; }
+    .hybrid-intensity { right: 14px; bottom: 12px; align-self: auto; }
+    .hybrid-controls { justify-content: center; gap: 12px; margin-top: 24px; }
+    .hybrid-round-button { min-width: 44px; min-height: 44px; }
+    .hybrid-play-button { min-width: 60px; min-height: 60px; }
+    .hybrid-player .intro-actions { flex-direction: column; }
+    .hybrid-player .intro-actions > * { width: 100%; }
+}
+
+/* Distribución final del reproductor y controles con etiquetas individuales. */
+.hybrid-player .cardio-intro-overlay { z-index: 9999; width: 100vw; height: 100vh; background: rgba(11,25,44,.78); }
+.hybrid-player .cardio-intro-modal { background: #0B192C; }
+.hybrid-player .intro-subtitle { white-space: normal; }
+.hybrid-player .warning-text p { overflow-wrap: normal; white-space: normal; }
+.hybrid-page-title { font-size: 1.45rem; font-weight: 800; }
+.hybrid-player-grid { grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: center; }
+.hybrid-timer-column { justify-content: center; gap: 16px; }
+.hybrid-timer-column h2 { font-size: 1.75rem; }
+.hybrid-exercise-subtitle { margin-bottom: 8px; font-size: .95rem; }
+.hybrid-clock, .hybrid-clock svg { width: 165px; height: 165px; }
+.hybrid-controls { align-items: flex-start; gap: 32px; }
+.hybrid-control-item { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #475569; font-size: .78rem; }
+.hybrid-control-item > button { flex: 0 0 auto; }
+.hybrid-round-button, .hybrid-reset-button { width: 46px; height: 46px; min-width: 46px; min-height: 46px; border-radius: 50%; }
+.hybrid-round-button { background: #F1F5F9; color: #334155; }
+.hybrid-reset-button { padding: 0; border: 0; background: #F1F5F9; color: #142D4E; font-size: 1.2rem; }
+.hybrid-control-item .hybrid-round-button:hover, .hybrid-control-item .hybrid-reset-button:hover { background: #E2E8F0; }
+.hybrid-play-group { gap: 6px; color: #111827; font-size: .8rem; font-weight: 700; }
+.hybrid-play-button { width: 60px; height: 60px; min-width: 60px; min-height: 60px; }
+@media (max-width: 768px) {
+    .hybrid-player-grid { grid-template-columns: 1fr; gap: 24px; }
+    .hybrid-controls { gap: clamp(12px, 5vw, 24px); }
+}
+
+/* Overlay hermano directo de body: cubre el reproductor completo en vista directa y SPA. */
+.cardio-intro-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    z-index: 99999 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+    background: rgba(11, 25, 44, 0.82) !important;
+    backdrop-filter: blur(6px);
+}
+.cardio-intro-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.cardio-intro-overlay .cardio-intro-modal { width: min(100%, 540px); max-height: calc(100vh - 32px); overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 26px; border: 1px solid rgba(255,255,255,.1); border-radius: 20px; background: #0B192C; color: #FFFFFF; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+.cardio-intro-overlay .cardio-intro-modal h2 { margin: 0; color: #FFFFFF; font-size: 1.45rem; }
+.cardio-intro-modal .intro-subtitle { margin: 0; color: #CBD5E1; line-height: 1.5; }
+.cardio-intro-modal .intro-subtitle strong { color: #38BDF8; }
+.cardio-intro-modal .intro-badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border: 1px solid rgba(56,189,248,.3); border-radius: 999px; background: rgba(14,165,233,.15); color: #38BDF8; }
+.cardio-intro-modal .intro-chart-box { padding: 14px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: #071220; }
+.cardio-intro-modal .intro-chart-header { display: flex; justify-content: space-between; gap: 8px; color: #E2E8F0; font-size: .82rem; }
+.cardio-intro-modal .intro-chart-header small { color: #38BDF8; }
+.cardio-intro-modal .intro-progression-svg { display: block; width: 100%; height: 76px; }
+.cardio-intro-modal .intro-chart-labels { display: flex; justify-content: space-between; gap: 6px; color: #94A3B8; font-size: .68rem; }
+.cardio-intro-modal .safety-warning-box { display: flex; gap: 10px; padding: 12px 14px; border: 1px solid #92400E; border-radius: 12px; background: rgba(245,158,11,.08); }
+.cardio-intro-modal .warning-icon, .cardio-intro-modal .warning-text > strong, .cardio-intro-modal .alerta-destacado { color: #F59E0B; }
+.cardio-intro-modal .warning-text p { margin: 4px 0 0; color: #E2E8F0; font-size: .82rem; line-height: 1.45; }
+.cardio-intro-modal .intro-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.cardio-intro-modal .intro-actions .btn-intro-cancel, .cardio-intro-modal .intro-actions .btn-intro-accept { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 16px; border-radius: 10px; color: #FFFFFF; text-decoration: none; font-weight: 700; }
+.cardio-intro-modal .intro-actions .btn-intro-cancel { border: 1px solid rgba(255,255,255,.1); background: #1E293B; }
+.cardio-intro-modal .intro-actions .btn-intro-accept { border: 0; background: #0EA5E9; }
+
+.hybrid-player.content-container { max-width: 1040px; }
+.hybrid-topbar { position: relative; display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 1040px; margin: 0 auto 18px; padding: 12px 16px; }
+.hybrid-page-title { position: absolute; top: 50%; left: 50%; display: block !important; visibility: visible !important; opacity: 1 !important; margin: 0; color: #111827; font-size: 1.5rem; font-weight: 800; text-align: center; transform: translate(-50%, -50%); }
+body .hybrid-player .timer-main-card { max-width: 1040px; border-radius: 22px; }
+.hybrid-controls { justify-content: center; gap: 32px; margin-top: 26px; }
+.hybrid-player .player-controls-bar { width: 100%; grid-column: 1 / -1; display: flex; align-items: flex-start; justify-content: center !important; gap: 28px; margin: 28px auto 0; padding-top: 20px; border-top: 1px solid #F1F5F9; }
+.hybrid-player .hybrid-timer-column #hybridExerciseTitle { display: block !important; visibility: visible !important; opacity: 1 !important; margin: 0 0 4px; color: #111827; font-size: 1.75rem; font-weight: 800; text-align: center; }
+.hybrid-exercise-visual { min-height: 260px; }
+.soundcloud-card { width: min(100%, 680px); min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 18px auto 0; padding: 12px 22px; border: 1px solid #E2E8F0; border-radius: 16px; background: #FFFFFF; color: #111827; }
+.soundcloud-play { width: 44px; height: 44px; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: #142D4E; color: #FFFFFF; }
+.soundcloud-track { flex: 1 1 auto; min-width: 0; }
+.soundcloud-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; font-size: .78rem; }
+.soundcloud-title strong { color: #111827; }
+.soundcloud-title span { color: #3976AD; font-size: .68rem; font-weight: 700; }
+.soundcloud-wave { height: 24px; display: flex; align-items: center; gap: 3px; overflow: hidden; }
+.soundcloud-wave i { flex: 1 0 2px; height: 38%; border-radius: 999px; background: #3976AD; }
+.soundcloud-wave i:nth-child(3n) { height: 78%; background: #CBD5E1; }
+.soundcloud-wave i:nth-child(4n) { height: 58%; }
+.soundcloud-wave i:nth-child(5n) { height: 92%; background: #CBD5E1; }
+.soundcloud-time { flex: 0 0 auto; color: #64748B; font-size: .7rem; font-variant-numeric: tabular-nums; }
+.soundcloud-brand { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; color: #3976AD; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.soundcloud-brand i { font-size: 1.35rem; }
+@media (max-width: 768px) {
+    .hybrid-player.content-container { padding-right: 16px; padding-left: 16px; }
+    body .hybrid-player .timer-main-card { padding: 20px 16px; }
+    .hybrid-topbar { flex-wrap: wrap; gap: 10px; padding: 12px 0; }
+    .hybrid-page-title { position: static; order: 3; flex: 0 0 100%; transform: none; font-size: 1.2rem; }
+    .hybrid-exercise-visual { min-height: 270px; }
+    .hybrid-player .player-controls-bar { flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+    .hybrid-player .hybrid-timer-column #hybridExerciseTitle { font-size: 1.5rem; }
+    .soundcloud-card { gap: 10px; padding: 12px; }
+    .soundcloud-brand { font-size: 0; }
+    .soundcloud-brand i { font-size: 1.35rem; }
+    .cardio-intro-overlay .cardio-intro-modal { padding: 20px; }
+}
+
+/* El panel del modal concentra el scroll para evitar barras dobles en móvil. */
+body.modal-open {
+    overflow: hidden !important;
+}
+
+body.modal-open .cardio-intro-overlay {
+    overflow: hidden !important;
+}
+
+body.modal-open .cardio-intro-overlay .cardio-intro-modal {
+    max-height: 90vh !important;
+    max-height: 90dvh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    padding-bottom: 24px !important;
+}
+
+@media (max-width: 480px) {
+    body.modal-open .cardio-intro-overlay .cardio-intro-modal {
+        padding: 20px 16px 24px !important;
+    }
+
+    body.modal-open .cardio-intro-overlay .cardio-intro-modal .intro-actions {
+        flex-direction: row !important;
+        align-items: stretch;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+
+    body.modal-open .cardio-intro-overlay .cardio-intro-modal .intro-actions > * {
+        flex: 1 1 0;
+        width: auto !important;
+        min-width: 0;
+        padding-right: 8px !important;
+        padding-left: 8px !important;
+        font-size: 0.9rem;
+        line-height: 1.25;
+        text-align: center;
+        white-space: normal;
+    }
+
+    body.modal-open .cardio-intro-overlay .cardio-intro-modal .intro-chart-labels {
+        flex-wrap: wrap;
+        gap: 8px 6px;
+        padding-bottom: 4px;
+        font-size: 0.7rem;
+    }
+
+    body.modal-open .cardio-intro-overlay .cardio-intro-modal .intro-chart-labels span {
+        flex: 1 1 40%;
+        text-align: center;
+    }
+}

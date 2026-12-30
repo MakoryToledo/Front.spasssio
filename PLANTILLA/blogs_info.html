@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPASSSIO - Artículo</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Enlace al CSS independiente -->
+    <link rel="stylesheet" href="css/blogs_info.css">
+    <style>
+        .dots-menu-item.is-active {
+            background-color: rgba(56, 189, 248, 0.14);
+            color: #38bdf8;
+            font-weight: 700;
+        }
+    </style>
+    <link rel="stylesheet" href="css/paleta.css">
+</head>
+<body class="standalone-blog-page">
+
+    <main class="article-page-shell">
+
+        <!-- BARRA SUPERIOR: REGRESAR (IZQUIERDA) Y TRES PUNTOS (DERECHA) -->
+        <header class="article-topbar">
+            <a href="index.html" class="btn-back-index" title="Regresar a index.html">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Regresar</span>
+            </a>
+
+            <div class="more-options-wrapper">
+                <button type="button" class="btn-three-dots" id="btnMoreOptions" aria-label="Más opciones" aria-expanded="false">
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                </button>
+
+                <div class="three-dots-menu" id="threeDotsMenu" role="menu">
+                    <button type="button" class="dots-menu-item" data-topic="tips" role="menuitem">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <span>Tips</span>
+                    </button>
+                    <button type="button" class="dots-menu-item" data-topic="enterate" role="menuitem">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Entérate</span>
+                    </button>
+                    <button type="button" class="dots-menu-item" data-topic="algo-mas" role="menuitem">
+                        <i class="fa-solid fa-droplet"></i>
+                        <span>Algo más</span>
+                    </button>
+                    <button type="button" class="dots-menu-item" data-topic="motivacion" role="menuitem">
+                        <i class="fa-solid fa-fire"></i>
+                        <span>Motivación</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- TARJETA CENTRAL DEL ARTÍCULO -->
+        <article class="article-center-card">
+            <div class="article-meta-row">
+                <span class="article-badge" id="articleBadge">
+                    <i class="fa-solid fa-lightbulb"></i> Tips
+                </span>
+                <span class="article-read-time" id="articleReadTime">
+                    <i class="fa-regular fa-clock"></i> 3 min de lectura
+                </span>
+            </div>
+
+            <h1 class="article-title" id="articleTitle">
+                Duerme entre 7 y 8 horas para favorecer la recuperación muscular
+            </h1>
+
+            <p class="article-lead" id="articleLead">
+                El descanso profundo es cuando el cuerpo repara fibras musculares, repone energía y consolida el progreso de tus rutinas.
+            </p>
+
+            <div class="article-divider"></div>
+
+            <div class="article-content" id="articleContent">
+                <p>
+                    Dormir bien no es perder tiempo de entrenamiento: es una parte directa de tus resultados. Un sueño insuficiente eleva la fatiga percibida y reduce tu rendimiento en bloques de cardio o fuerza.
+                </p>
+                <p>
+                    Intenta mantener una hora regular para acostarte, evita pantallas brillantes justo antes de dormir y dale a tu cuerpo el margen necesario para llegar fresco a tu siguiente sesión.
+                </p>
+            </div>
+
+            <footer class="article-card-footer">
+                <div class="article-author">
+                    <span class="author-avatar">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </span>
+                    <div>
+                        <strong>Equipo Spasssio</strong>
+                        <small>Guía de bienestar y rendimiento</small>
+                    </div>
+                </div>
+
+                <a href="index.html" class="btn-return-primary">
+                    <i class="fa-solid fa-arrow-left"></i> Volver al inicio
+                </a>
+            </footer>
+        </article>
+
+    </main>
+
+    <script>
+        (() => {
+            const TOPICS = {
+                tips: {
+                    badge: 'Tips',
+                    icon: 'fa-lightbulb',
+                    readTime: '3 min de lectura',
+                    title: 'Duerme entre 7 y 8 horas para favorecer la recuperación muscular',
+                    lead: 'El descanso profundo es cuando el cuerpo repara fibras musculares, repone energía y consolida el progreso de tus rutinas.',
+                    paragraphs: [
+                        'Dormir bien es una parte directa de tus resultados. Un sueño insuficiente eleva la fatiga percibida y reduce tu rendimiento en bloques de cardio o fuerza.',
+                        'Intenta mantener una hora regular para acostarte, baja el brillo de tus pantallas antes de dormir y dale a tu cuerpo el margen necesario para llegar fresco a tu siguiente sesión.'
+                    ]
+                },
+                enterate: {
+                    badge: 'Entérate',
+                    icon: 'fa-circle-info',
+                    readTime: '4 min de lectura',
+                    title: 'Dedica unos minutos a estirar articulaciones y prevenir molestias',
+                    lead: 'La movilidad articular prepara tus músculos y articulaciones para el movimiento antes y después de entrenar.',
+                    paragraphs: [
+                        'Un calentamiento dinámico breve mejora la amplitud de movimiento y ayuda a que el cuerpo entre en ritmo de forma progresiva sin rigidez.',
+                        'Al terminar tu sesión, reservar unos minutos para soltar tensiones favorece la comodidad diaria y te ayuda a mantener continuidad.'
+                    ]
+                },
+                'algo-mas': {
+                    badge: 'Algo más',
+                    icon: 'fa-droplet',
+                    readTime: '3 min de lectura',
+                    title: 'Mantén un consumo constante de agua antes, durante y después de entrenar',
+                    lead: 'Una buena hidratación apoya el rendimiento físico, regula la temperatura y evita cansancio prematuro.',
+                    paragraphs: [
+                        'No esperes a tener sed extrema para tomar agua. Distribuye pequeños sorbos a lo largo del día, especialmente en jornadas de calor o mayor actividad.',
+                        'Acompañar tus entrenamientos con una hidratación adecuada hace que te sientas más estable y concentrado durante cada bloque.'
+                    ]
+                },
+                motivacion: {
+                    badge: 'Motivación',
+                    icon: 'fa-fire',
+                    readTime: '3 min de lectura',
+                    title: 'Completa tus bloques semanales para sumar puntos y coronas',
+                    lead: 'La constancia construye resultados reales: cada sesión completada suma en tu avance dentro de Spasssio.',
+                    paragraphs: [
+                        'No necesitas perfección en un solo día; basta con avanzar un paso más cada semana y respetar tu propio ritmo de progresión.',
+                        'Revisa tus puntos y coronas como recordatorio de lo que ya lograste y mantén el enfoque en tu próxima meta.'
+                    ]
+                }
+            };
+
+            const btnDots = document.getElementById('btnMoreOptions');
+            const menuDots = document.getElementById('threeDotsMenu');
+            const menuItems = document.querySelectorAll('.dots-menu-item[data-topic]');
+
+            const badgeEl = document.getElementById('articleBadge');
+            const readTimeEl = document.getElementById('articleReadTime');
+            const titleEl = document.getElementById('articleTitle');
+            const leadEl = document.getElementById('articleLead');
+            const contentEl = document.getElementById('articleContent');
+
+            function renderTopic(topicKey) {
+                const key = TOPICS[topicKey] ? topicKey : 'tips';
+                const item = TOPICS[key];
+
+                if (badgeEl) {
+                    badgeEl.innerHTML = `<i class="fa-solid ${item.icon}"></i> ${item.badge}`;
+                }
+                if (readTimeEl) {
+                    readTimeEl.innerHTML = `<i class="fa-regular fa-clock"></i> ${item.readTime}`;
+                }
+                if (titleEl) {
+                    titleEl.textContent = item.title;
+                }
+                if (leadEl) {
+                    leadEl.textContent = item.lead;
+                }
+                if (contentEl) {
+                    contentEl.innerHTML = item.paragraphs.map((p) => `<p>${p}</p>`).join('');
+                }
+
+                menuItems.forEach((btn) => {
+                    btn.classList.toggle('is-active', btn.getAttribute('data-topic') === key);
+                });
+            }
+
+            if (btnDots && menuDots) {
+                btnDots.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isOpen = menuDots.classList.toggle('open');
+                    btnDots.setAttribute('aria-expanded', String(isOpen));
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!menuDots.contains(e.target) && !btnDots.contains(e.target)) {
+                        menuDots.classList.remove('open');
+                        btnDots.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+
+            menuItems.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const topic = btn.getAttribute('data-topic');
+                    renderTopic(topic);
+                    if (menuDots) {
+                        menuDots.classList.remove('open');
+                    }
+                    if (btnDots) {
+                        btnDots.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            });
+
+            // Cargar tema desde query param (?blog=...) o sessionStorage
+            let initialTopic = 'tips';
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const fromQuery = params.get('blog');
+                if (fromQuery && TOPICS[fromQuery]) {
+                    initialTopic = fromQuery;
+                } else {
+                    const raw = sessionStorage.getItem('selectedBlogInfo');
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && parsed.key && TOPICS[parsed.key]) {
+                            initialTopic = parsed.key;
+                        }
+                    }
+                }
+            } catch (_) {}
+
+            renderTopic(initialTopic);
+        })();
+    </script>
+</body>
+</html>

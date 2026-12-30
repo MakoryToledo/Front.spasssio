@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>SPASSSIO - Rutinas</title>
+    <!-- FontAwesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Enlace al CSS independiente -->
+    <link rel="stylesheet" href="css/rutinas.css">
+    <link rel="stylesheet" href="css/paleta.css">
+</head>
+<body class="routines-app" data-initial-view="rutinas">
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside id="sidebar" class="app-sidebar">
+        <div>
+            <div class="sidebar-header">
+                <div class="sidebar-logo-icon" title="Spasssio">
+                    <img src="img/logo_spasssio.png" alt="Spasssio Logo">
+                </div>
+            </div>
+            <nav class="sidebar-nav" aria-label="Navegación principal">
+                <a href="index.html" class="sidebar-link" data-target="index" title="Inicio" aria-label="Inicio"><i class="fa-solid fa-house"></i><span class="sidebar-label">Inicio</span></a>
+                <a href="progreso.html" class="sidebar-link" data-target="progreso" title="Mi Progreso" aria-label="Mi Progreso"><i class="fa-solid fa-chart-line"></i><span class="sidebar-label">Progreso</span></a>
+                <a href="ranking.html" class="sidebar-link" data-target="ranking" title="Ranking Grupal" aria-label="Ranking Grupal"><i class="fa-solid fa-crown"></i><span class="sidebar-label">Ranking</span></a>
+                <a href="ajustes.html" class="sidebar-link" data-target="ajustes" title="Ajustes" aria-label="Ajustes"><i class="fa-solid fa-gear"></i><span class="sidebar-label">Configuración</span></a>
+            </nav>
+        </div>
+        <div class="sidebar-footer-container">
+            <a href="javascript:void(0);" title="Cerrar Sesión" aria-label="Cerrar sesión"><i class="fa-solid fa-right-from-bracket"></i><span class="sidebar-label">Cerrar sesión</span></a>
+        </div>
+    </aside>
+
+    <main class="routine-main-wrapper">
+    <header class="topbar routine-mobile-header">
+        <div class="topbar-left"><button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Abrir menú" aria-expanded="false"><i class="fa-solid fa-bars"></i></button></div>
+        <div class="topbar-right"><span class="user-badge"><i class="fa-solid fa-user-circle"></i> US62</span></div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL QUE EL SCRIPT DE FETCH BUSCA Y EXTRAE -->
+    <div class="content-container routines-page-content">
+
+        <h1 class="page-title">Panel de Rutinas</h1>
+
+        <!-- GRID DE LAS TRES CATEGORÍAS -->
+        <section class="routines-grid">
+            
+            <!-- 1. Categoría: Cardio (Interactiva hacia cardio.html) -->
+            <div class="routine-card card-cardio-clickable has-bg-image" style="background-image: url('img/cradio\ 2.png'); cursor: pointer;">
+                <div class="routine-icon-box">
+                    <i class="fa-solid fa-person-running"></i>
+                </div>
+                <div class="routine-info">
+                    <h3>Cardio</h3>
+                    <p>Ejercicios dinámicos enfocados en resistencia, quema de calorías y salud cardiovascular.</p>
+                </div>
+                <a class="btn-routine" href="cardio.html" data-target="cardio">Ver Rutinas <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <!-- 2. Categoría: Tono Muscular -->
+            <div class="routine-card has-bg-image" style="background-image: url('img/tono.jpeg');">
+                <div class="routine-icon-box">
+                    <i class="fa-solid fa-dumbbell"></i>
+                </div>
+                <div class="routine-info">
+                    <h3>Tono Muscular</h3>
+                    <p>Rutinas orientadas a la fuerza, hipertrofia y tonificación general del cuerpo.</p>
+                </div>
+                <a class="btn-routine" href="detalle-rutina.html" data-target="detalle-rutina">Ver Rutinas <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <!-- 3. Categoría: Especial -->
+            <div class="routine-card has-bg-image" style="background-image: url('img/especial.jpeg');">
+                <div class="routine-icon-box">
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <div class="routine-info">
+                    <h3>Especial</h3>
+                    <p>Programas personalizados, pausas activas para oficina y entrenamientos de alta intensidad.</p>
+                </div>
+                <a class="btn-routine" href="timer.html" data-target="timer">Ver Rutinas <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+        </section>
+
+        <!-- CONTENEDOR DE LA CALCULADORA DE IMC -->
+        <section class="imc-calculator-card">
+            <div class="imc-header">
+                <div class="imc-icon-box">
+                    <i class="fa-solid fa-weight-scale"></i>
+                </div>
+                <div class="imc-heading-copy">
+                    <div class="imc-title-row"><h3>Calculadora de IMC</h3><span class="imc-header-badge">MIDE TU SALUD</span></div>
+                    <p>Mide tu Índice de Masa Corporal y conoce tu clasificación actual en tiempo real</p>
+                </div>
+            </div>
+
+            <div class="imc-body">
+                <div class="imc-group">
+                    <div class="imc-label-row"><label for="pesoRange"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Peso</label></div>
+                    <div class="imc-value-row">
+                        <button type="button" class="imc-adjust-button" data-imc-adjust="pesoRange" data-step="-0.5" aria-label="Disminuir peso medio kilogramo">−</button>
+                        <div class="imc-value-display"><span id="pesoVal">70</span> <small>kg</small></div>
+                        <button type="button" class="imc-adjust-button" data-imc-adjust="pesoRange" data-step="0.5" aria-label="Aumentar peso medio kilogramo">+</button>
+                    </div>
+                    <input type="range" id="pesoRange" min="30" max="180" value="70" step="0.5" class="imc-slider" aria-label="Peso en kilogramos">
+                    <div class="imc-range-bounds"><span>30 kg</span><span>180 kg</span></div>
+                    <small class="imc-fine-adjustment">Ajuste fino: <strong id="pesoFineVal">70.0 kg</strong></small>
+                </div>
+
+                <div class="imc-group">
+                    <div class="imc-label-row"><label for="alturaRange"><i class="fa-solid fa-ruler-vertical" aria-hidden="true"></i> Altura</label></div>
+                    <div class="imc-value-row">
+                        <button type="button" class="imc-adjust-button" data-imc-adjust="alturaRange" data-step="-0.01" aria-label="Disminuir altura un centímetro">−</button>
+                        <div class="imc-value-display"><span id="alturaVal">1.70</span> <small>m</small></div>
+                        <button type="button" class="imc-adjust-button" data-imc-adjust="alturaRange" data-step="0.01" aria-label="Aumentar altura un centímetro">+</button>
+                    </div>
+                    <input type="range" id="alturaRange" min="1.30" max="2.20" value="1.70" step="0.01" class="imc-slider" aria-label="Altura en metros">
+                    <div class="imc-range-bounds"><span>1.30 m</span><span>2.20 m</span></div>
+                    <small class="imc-fine-adjustment">Ajuste fino: <strong id="alturaFineVal">1.70 m</strong></small>
+                </div>
+
+                <div class="imc-result-box" aria-live="polite">
+                    <div class="imc-gauge" role="img" aria-label="Medidor semicircular del índice de masa corporal">
+                        <svg viewBox="0 0 220 126" aria-hidden="true">
+                            <path d="M 22 110 A 88 88 0 0 1 47.8 47.8" fill="none" stroke="#38BDF8" stroke-width="16" stroke-linecap="butt" />
+                            <path d="M 47.8 47.8 A 88 88 0 0 1 110 22" fill="none" stroke="#10B981" stroke-width="16" stroke-linecap="butt" />
+                            <path d="M 110 22 A 88 88 0 0 1 172.2 47.8" fill="none" stroke="#F59E0B" stroke-width="16" stroke-linecap="butt" />
+                            <path d="M 172.2 47.8 A 88 88 0 0 1 198 110" fill="none" stroke="#EF4444" stroke-width="16" stroke-linecap="butt" />
+                            <g id="imcGaugeNeedle" class="imc-gauge-needle" transform="rotate(0 110 110)"><line x1="110" y1="110" x2="110" y2="38" stroke="#142D4E" stroke-width="4" stroke-linecap="round" /><circle cx="110" cy="110" r="7" fill="#142D4E" /></g>
+                        </svg>
+                    </div>
+                    <div class="imc-score"><h2 id="imcResultado">24.2</h2><span>TU IMC</span></div>
+                    <div class="imc-status-pill"><i id="imcStatusIcon" class="fa-solid fa-circle-check" aria-hidden="true"></i><span id="imcClasificacion">Peso normal (Saludable)</span></div>
+                    <p class="imc-description" id="imcDescripcion">Tu índice está dentro del rango considerado saludable.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    </main>
+
+    <!-- PANEL DESPLEGABLE DE NOTIFICACIONES -->
+    <div class="bell-modal-overlay" id="bellModalOverlay"></div>
+    <aside class="bell-drawer" id="bellDrawer">
+        <div class="drawer-header">
+            <h3>Notificaciones</h3>
+            <button class="btn-close-drawer" id="btnCloseBell"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body">
+            <div class="notification-item">
+                <h4>¡Nuevas rutinas de Cardio!</h4>
+                <p>Se han agregado rutinas de 20 minutos ideales para la semana.</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Script de la calculadora IMC -->
+    <script src="js/rutinas.js"></script>
+    <script>
+        // Permitir que toda la tarjeta de cardio dispare el evento hacia cardio.html
+        document.querySelectorAll('.card-cardio-clickable').forEach(card => {
+            card.addEventListener('click', (e) => {
+                if(!e.target.closest('a, button')) {
+                    const btn = card.querySelector('a[data-target="cardio"], button[data-target="cardio"]');
+                    if(btn) btn.click();
+                }
+            });
+        });
+    </script>
+    <script src="js/navegacion.js"></script>
+
+</body>
+</html>

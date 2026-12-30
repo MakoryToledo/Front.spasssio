@@ -1,0 +1,258 @@
+/* ==========================================
+   1. CONFIGURACIÓN BASE
+   ========================================== */
+a, button {
+    cursor: pointer !important;
+}
+
+.timer-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.btn-back-link {
+    color: #94a3b8;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+}
+
+.btn-back-link:hover {
+    color: #ffffff;
+}
+
+.page-title-center {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.timer-badge-top {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    padding: 6px 14px;
+    border-radius: 20px;
+    color: #38bdf8;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+}
+
+/* ==========================================
+   2. TARJETA CENTRAL DEL CRONÓMETRO
+   ========================================== */
+.timer-main-card {
+    background: linear-gradient(135deg, #0b1d3a 0%, #17325c 100%);
+    border: 1px solid #1e293b;
+    border-radius: 24px;
+    padding: 40px 32px;
+    max-width: 820px;
+    margin: 0 auto 25px auto;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 28px;
+}
+
+.phase-indicator {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.phase-tag {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #f59e0b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.phase-indicator h3 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Fila de 3 columnas balanceadas: barra izquierda, personaje al centro y contador */
+.clock-intensity-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 0 12px;
+}
+
+/* Barra lateral de intensidad media (50%) */
+.intensity-side-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-self: start;
+    gap: 8px;
+}
+
+.intensity-track {
+    width: 14px;
+    height: 82px;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 999px;
+    padding: 2px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.intensity-fill-half {
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+    border-radius: 999px;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+}
+
+.intensity-mid-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #fbbf24;
+    white-space: nowrap;
+}
+
+/* Ilustración vectorial centrada */
+.exercise-figure-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+}
+
+.workout-svg {
+    width: 145px;
+    height: 145px;
+    overflow: visible;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+}
+
+/* Contador compacto a la derecha */
+.big-clock-display {
+    font-size: 3.8rem;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    justify-self: end;
+    margin-right: 12px;
+}
+
+.timer-action-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.action-icon-btn {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    color: #94a3b8;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.2s ease;
+}
+
+.action-icon-btn:hover {
+    background-color: #334155;
+    color: #ffffff;
+}
+
+.action-play-btn {
+    background-color: #0284c7;
+    border: none;
+    color: #ffffff;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
+    transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.action-play-btn:hover {
+    background-color: #0369a1;
+    transform: scale(1.05);
+}
+
+/* Botón en estado de pausa */
+.action-play-btn.is-paused {
+    background-color: #f59e0b;
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45);
+}
+
+.action-play-btn.is-paused:hover {
+    background-color: #d97706;
+}
+
+/* ==========================================
+   3. MEDIA QUERIES PARA MÓVILES
+   ========================================== */
+@media (max-width: 680px) {
+    .clock-intensity-row {
+        grid-template-columns: auto 1fr auto;
+        gap: 10px;
+        padding: 0;
+    }
+
+    .workout-svg {
+        width: 110px;
+        height: 110px;
+    }
+
+    .big-clock-display {
+        font-size: 2.5rem;
+        margin-right: 0;
+    }
+
+    .intensity-track {
+        height: 64px;
+    }
+    
+    .timer-main-card {
+        padding: 30px 18px;
+    }
+}
+@media (max-width: 768px) {
+  .timer-main-card, .timer-card-panel { width: 100%; min-width: 0; }
+  .timer-controls, .timer-actions { flex-wrap: wrap; }
+  .timer-controls button, .timer-actions button { min-width: 44px; min-height: 44px; }
+  .clock-intensity-row { grid-template-columns: 1fr; gap: 12px; }
+  .workout-svg { width: 100%; height: auto; }
+}
+
+/* Reglas del reproductor híbrido Cardio Medio; controles y colores compartidos viven en timer.css. */
+.hybrid-player .hybrid-player-grid { grid-template-columns: 1.15fr .85fr; gap: 36px; }
+.hybrid-player .hybrid-exercise-visual { position: relative; }
+@media (max-width: 768px) {
+  .hybrid-player .hybrid-player-grid { grid-template-columns: 1fr; gap: 24px; }
+  .hybrid-player .hybrid-intensity { right: 14px; bottom: 12px; align-self: auto; }
+}
+

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>SPASSSIO - Ajustes</title>
+    <!-- FontAwesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Enlace al archivo CSS independiente -->
+    <link rel="stylesheet" href="css/ajustes.css">
+    <link rel="stylesheet" href="css/paleta.css">
+</head>
+<body>
+
+    <!-- CONTENEDOR PRINCIPAL QUE EL SCRIPT DE FETCH BUSCA Y EXTRAE -->
+    <div class="content-container">
+
+        <h1 class="page-title">Configuración de la Cuenta</h1>
+
+        <!-- GRID DE SECCIONES DE AJUSTES -->
+        <section class="settings-grid">
+            
+            <!-- Tarjeta 1: Información Personal (Actualizada con Teléfono, Edad y Objetivo) -->
+            <div class="settings-card">
+                <div class="card-header">
+                    <i class="fa-solid fa-user-gear icon-title"></i>
+                    <h3>Perfil de Usuario</h3>
+                </div>
+                <div class="form-group">
+                    <label>Nombre de usuario</label>
+                    <input type="text" value="María" class="input-field">
+                </div>
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" value="maria.utn@spasssio.com" class="input-field">
+                </div>
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="tel" value="55 1234 5678" class="input-field">
+                </div>
+                <div class="form-group">
+                    <label>Edad</label>
+                    <input type="number" value="20" class="input-field">
+                </div>
+                <div class="form-group">
+                    <label>Objetivo Principal</label>
+                    <select class="input-field" style="background-color: inherit; color: inherit; cursor: pointer;">
+                        <option value="cardio" selected>Quema de grasa y Resistencia (Cardio)</option>
+                        <option value="tono">Tono muscular e hipertrofia</option>
+                        <option value="salud">Salud general y movilidad</option>
+                    </select>
+                </div>
+                <button class="btn-save">Guardar Cambios</button>
+            </div>
+
+            <!-- Tarjeta 2: Preferencias de la Aplicación -->
+            <div class="settings-card">
+                <div class="card-header">
+                    <i class="fa-solid fa-sliders icon-title"></i>
+                    <h3>Preferencias</h3>
+                </div>
+                
+                <div class="toggle-item">
+                    <div class="toggle-info">
+                        <span>Notificaciones por correo</span>
+                        <p>Recibe resúmenes semanales de tu actividad</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-item">
+                    <div class="toggle-info">
+                        <span>Recordatorios de entrenamiento</span>
+                        <p>Alertas para iniciar tu pausa activa</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3: Seguridad y Privacidad -->
+            <div class="settings-card card-full-width">
+                <div class="card-header">
+                    <i class="fa-solid fa-shield-halved icon-title"></i>
+                    <h3>Seguridad</h3>
+                </div>
+                <div class="security-actions">
+                    <div class="security-info">
+                        <h4>Contraseña de acceso</h4>
+                        <p>Última modificación hace 3 meses</p>
+                    </div>
+                    <button class="btn-outline">Cambiar Contraseña</button>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- PANEL DESPLEGABLE DE NOTIFICACIONES -->
+    <div class="bell-modal-overlay" id="bellModalOverlay"></div>
+    <aside class="bell-drawer" id="bellDrawer">
+        <div class="drawer-header">
+            <h3>Notificaciones</h3>
+            <button class="btn-close-drawer" id="btnCloseBell"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body">
+            <div class="notification-item">
+                <h4>Ajustes actualizados</h4>
+                <p>Tus datos se guardaron correctamente.</p>
+            </div>
+        </div>
+    </aside>
+
+    <script>
+        const btnBell = document.getElementById('btnBell');
+        const bellDrawer = document.getElementById('bellDrawer');
+        const bellOverlay = document.getElementById('bellModalOverlay');
+        const btnCloseBell = document.getElementById('btnCloseBell');
+
+        if (btnBell) {
+            btnBell.addEventListener('click', () => {
+                bellDrawer.classList.add('active');
+                bellOverlay.classList.add('active');
+            });
+        }
+        const cerrarBellModal = () => {
+            bellDrawer.classList.remove('active');
+            bellOverlay.classList.remove('active');
+        };
+        if (btnCloseBell) btnCloseBell.addEventListener('click', cerrarBellModal);
+        if (bellOverlay) bellOverlay.addEventListener('click', cerrarBellModal);
+    </script>
+
+</body>
+</html>

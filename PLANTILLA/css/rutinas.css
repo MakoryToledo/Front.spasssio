@@ -1,0 +1,575 @@
+/* ==========================================
+   1. CONFIGURACIÓN BASE (Adaptado para SPA)
+   ========================================== */
+a, button {
+    cursor: pointer !important;
+}
+
+/* Shell standalone de rutinas con navegación persistente */
+.routines-app {
+    display: flex;
+    min-height: 100vh;
+    margin: 0;
+    background: #F1F4F8;
+}
+
+.routine-main-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.app-sidebar {
+    position: sticky;
+    top: 0;
+    width: 80px;
+    height: 100vh;
+    flex: 0 0 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #142D4E;
+    color: #FFFFFF;
+    z-index: 100;
+}
+
+.app-sidebar .sidebar-header,
+.app-sidebar .sidebar-footer-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.app-sidebar .sidebar-logo-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.app-sidebar .sidebar-logo-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.app-sidebar .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 10px;
+}
+
+.app-sidebar .sidebar-nav a,
+.app-sidebar .sidebar-footer-container a {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.app-sidebar .sidebar-nav a:hover,
+.app-sidebar .sidebar-nav a.active {
+    background: #3976AD;
+    color: #FFFFFF;
+}
+
+.routines-app .content-container {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 24px 32px;
+}
+
+.routines-page-content .page-title { text-align: center; }
+.routines-page-content .routines-grid .routine-card {
+    align-items: center;
+    text-align: center;
+}
+.routines-page-content .routine-card .routine-info {
+    align-items: center;
+    text-align: center;
+}
+.routines-page-content .routine-card .btn-routine { align-self: center; }
+.routines-page-content .btn-routine { text-decoration: none; }
+.routines-page-content .routine-card { padding: 22px 18px; gap: 14px; border-radius: 14px; }
+.routines-page-content .imc-calculator-card { padding: 18px 20px; gap: 14px; border-radius: 14px; background: #FFFFFF; }
+
+.page-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 25px;
+}
+
+/* ==========================================
+   4. TARJETAS DE RUTINAS
+   ========================================== */
+.routines-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Forzamos exactamente 3 columnas en una sola fila */
+    gap: 25px;
+}
+
+.routine-card {
+    background: #ffffff;
+    color: #1f2937;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border: 1px solid #E2E8F0;
+    transition: transform 0.25s ease;
+}
+
+.routine-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Soporte para imagen de fondo semitransparente en las tarjetas */
+.routine-card.has-bg-image {
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.routine-card.has-bg-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.9);
+    z-index: 0;
+    transition: background 0.25s ease;
+}
+
+.routine-card.has-bg-image:hover::before {
+    background: rgba(255, 255, 255, 0.82);
+}
+
+.routine-card.has-bg-image > * {
+    position: relative;
+    z-index: 1;
+}
+
+.routine-icon-box {
+    width: 48px;
+    height: 48px;
+    background-color: #eaf6fc;
+    color: #253D5B;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+
+.routine-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.routine-info h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.routine-info p {
+    font-size: 0.85rem;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+.btn-routine {
+    background-color: #3976AD;
+    color: #ffffff;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 0.2s ease;
+    margin-top: auto;
+}
+
+.btn-routine:hover {
+    background-color: #253D5B;
+}
+
+.btn-routine:focus-visible,
+.imc-slider:focus-visible {
+    outline: 3px solid rgba(57, 118, 173, 0.3);
+    outline-offset: 3px;
+}
+
+.imc-group {
+    min-width: 0;
+}
+
+/* ==========================================
+   5. NOTIFICACIONES DESPLEGABLES
+   ========================================== */
+.bell-modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background-color: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 99; opacity: 0; visibility: hidden; transition: all 0.3s ease;
+}
+.bell-modal-overlay.active { opacity: 1; visibility: visible; }
+
+.bell-drawer {
+    position: fixed; top: 0; right: -420px; width: 400px; max-width: 90vw; height: 100vh;
+    background-color: #ffffff; box-shadow: -8px 0 25px rgba(0, 0, 0, 0.12);
+    z-index: 100; display: flex; flex-direction: column; transition: right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    padding: 30px 25px;
+}
+.bell-drawer.active { right: 0; }
+
+.drawer-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f1f5f9; padding-bottom: 15px; margin-bottom: 20px; }
+.btn-close-drawer { background: #f1f5f9; border: none; width: 38px; height: 38px; border-radius: 50%; font-size: 1.2rem; color: #475569; }
+.notification-item { background-color: #f8fafc; border-left: 4px solid #0284c7; padding: 15px; border-radius: 10px; }
+.notification-item h4 { font-size: 1.05rem; font-weight: 700; color: #1e293b; margin-bottom: 5px; }
+.notification-item p { font-size: 0.95rem; color: #475569; line-height: 1.4; }
+
+/* ==========================================
+   6. ADAPTACIÓN RESPONSIVA
+   ========================================== */
+@media (max-width: 1024px) {
+    .routines-grid {
+        grid-template-columns: repeat(2, 1fr); /* En tablets se acomodan en 2 columnas */
+    }
+}
+
+@media (max-width: 768px) {
+    .routines-grid {
+        grid-template-columns: 1fr; /* En celulares pasan a 1 columna */
+    }
+}
+
+/* ==========================================
+   ESTILOS PARA LA CALCULADORA DE IMC
+   ========================================== */
+.imc-calculator-card {
+    background: #ffffff;
+    color: #1f2937;
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 30px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    border: 1px solid #E2E8F0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.imc-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 16px;
+}
+
+.imc-icon-box {
+    width: 50px;
+    height: 50px;
+    background-color: #eaf6fc;
+    color: #253D5B;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.imc-header h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.imc-header p {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.imc-body {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.imc-inputs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.imc-group {
+    background-color: #f8fafc;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.imc-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.imc-group label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.imc-group label i {
+    color: #253D5B;
+}
+
+.imc-value-pill {
+    background-color: #eaf6fc;
+    border: 1px solid #b9e2f5;
+    color: #075985;
+    font-size: 0.9rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.imc-slider {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    outline: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+.imc-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    background: #3976AD;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(57, 118, 173, 0.3);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.imc-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+    background: #253D5B;
+}
+
+.imc-range-bounds {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.imc-result-box {
+    background-color: #142D4E;
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+    border: 1px solid #1e4968;
+    gap: 20px;
+}
+
+.imc-divider {
+    width: 1px;
+    height: 46px;
+    background-color: #365268;
+}
+
+.imc-score span, .imc-category span {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.imc-score h2 {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-top: 2px;
+}
+
+.imc-category h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-top: 4px;
+    color: #38bdf8;
+}
+
+/* Responsivo para móviles */
+@media (max-width: 768px) {
+    .imc-inputs-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .imc-result-box {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .imc-divider {
+        width: 80%;
+        height: 1px;
+    }
+
+    .imc-calculator-card {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 640px) {
+    .app-sidebar { width: 64px; flex-basis: 64px; }
+    .app-sidebar .sidebar-nav { padding-inline: 6px; }
+    .app-sidebar .sidebar-nav a,
+    .app-sidebar .sidebar-footer-container a { width: 46px; height: 46px; }
+    .routines-app .content-container { padding: 20px 16px; }
+}
+
+@media (max-width: 1024px) { .routines-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .routines-grid { grid-template-columns: 1fr; } .routines-grid .btn-routine { width: 100%; } }
+@media (max-width: 768px) {
+  .imc-inputs-grid, .imc-body { grid-template-columns: 1fr; }
+  .imc-header { text-align: center; justify-content: center; }
+  .imc-slider::-webkit-slider-thumb { width: 24px; height: 24px; }
+  .imc-slider::-moz-range-thumb { width: 24px; height: 24px; }
+}
+
+/* Compact 3-block BMI row and a user-only desktop header. */
+.routines-app .routine-mobile-header { display: flex !important; justify-content: flex-end; min-height: 64px; padding: 0 28px; background: #FFFFFF; border-bottom: 1px solid #E2E8F0; }
+.routines-app .routine-mobile-header .topbar-left { display: none; }
+.routines-app .routine-mobile-header .topbar-right { display: flex; justify-content: flex-end; width: 100%; margin-left: auto; }
+.routines-page-content .imc-body { display: grid; grid-template-columns: 1fr 1fr 1.35fr; gap: 14px; align-items: stretch; }
+.routines-page-content .imc-inputs-grid { display: contents; }
+.routines-page-content .imc-calculator-card .imc-header { padding: 18px 22px; }
+.routines-page-content .imc-score h2 { white-space: nowrap; font-size: 1.75rem; font-weight: 800; }
+@media (max-width: 768px) {
+  .routines-app .routine-mobile-header { justify-content: space-between; padding: 8px 16px; }
+  .routines-app .routine-mobile-header .topbar-left { display: flex; }
+  .routines-app .routine-mobile-header .topbar-right { width: auto; }
+  .routines-page-content .imc-body { grid-template-columns: 1fr; }
+  .routines-page-content .imc-inputs-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+}
+
+/* Calculadora IMC con ajustes precisos y medidor semicircular dinámico. */
+.routines-page-content .imc-calculator-card {
+    gap: 0;
+    padding: 24px 28px;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    background: #FFFFFF;
+}
+.routines-page-content .imc-header { justify-content: flex-start; gap: 14px; padding: 0 0 18px; text-align: left; }
+.routines-page-content .imc-icon-box { width: 48px; height: 48px; border-radius: 13px; background: #E0F2FE; color: #3976AD; }
+.imc-heading-copy { min-width: 0; }
+.imc-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.routines-page-content .imc-header h3 { color: #111827; font-weight: 800; }
+.imc-header-badge { padding: 3px 10px; border-radius: 999px; background: #E0F2FE; color: #0284C7; font-size: .7rem; font-weight: 700; white-space: nowrap; }
+.routines-page-content .imc-header p { color: #64748B; font-size: .85rem; }
+.routines-page-content .imc-body { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 18px; align-items: stretch; margin-top: 20px; }
+.routines-page-content .imc-group {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    background: #F8FAFC;
+    gap: 14px;
+}
+.routines-page-content .imc-label-row { justify-content: flex-start; }
+.routines-page-content .imc-group label { color: #334155; }
+.routines-page-content .imc-group label i { color: #3976AD; }
+.imc-value-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.imc-value-display { color: #111827; font-size: 1.85rem; font-weight: 800; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.imc-value-display small { color: #64748B; font-size: .9rem; font-weight: 700; }
+.imc-adjust-button { width: 32px; height: 32px; min-height: 32px; flex: 0 0 32px; border: 1px solid #CBD5E1; border-radius: 9px; background: #FFFFFF; color: #142D4E; font-size: 1.2rem; font-weight: 700; line-height: 1; }
+.imc-adjust-button:hover { background: #E0F2FE; border-color: #3976AD; }
+.imc-fine-adjustment { color: #64748B; font-size: .76rem; text-align: center; }
+.imc-fine-adjustment strong { color: #334155; }
+.routines-page-content .imc-result-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    padding: 12px 16px;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: #111827;
+    text-align: center;
+}
+.imc-gauge { width: min(100%, 220px); margin-bottom: -8px; }
+.imc-gauge svg { display: block; width: 100%; height: auto; overflow: visible; }
+.imc-gauge-needle { transition: transform .35s ease; }
+.routines-page-content .imc-score { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.routines-page-content .imc-score h2 { margin: 0; color: #111827; font-size: 2rem; font-weight: 800; line-height: 1; white-space: nowrap; }
+.routines-page-content .imc-score span { color: #64748B; font-size: .68rem; letter-spacing: .08em; }
+.imc-status-pill { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: #DCFCE7; color: #15803D; font-size: .76rem; font-weight: 700; }
+.imc-description { display: -webkit-box; max-width: 26ch; margin: 0; overflow: hidden; color: #64748B; font-size: .76rem; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.routines-page-content .imc-group { min-height: 190px; padding: 16px 18px; justify-content: space-between; gap: 8px; }
+.imc-value-row { gap: 0; }
+.imc-value-display { margin: 0 12px; font-size: 1.75rem; }
+.imc-adjust-button { width: 32px; height: 32px; min-height: 32px; flex-basis: 32px; }
+.routines-page-content .imc-result-box { min-height: 190px; padding: 16px 18px; gap: 3px; }
+.imc-gauge { width: 170px; height: 95px; margin: 0 auto -4px; flex: 0 0 95px; }
+.imc-gauge svg { width: 170px; height: 95px; }
+.routines-page-content .imc-score h2 { font-size: 1.8rem; white-space: nowrap; }
+.imc-description { font-size: .72rem; line-height: 1.25; }
+@media (max-width: 768px) {
+    .routines-page-content .imc-calculator-card { padding: 20px 16px; }
+    .routines-page-content .imc-header { justify-content: flex-start; text-align: left; }
+    .routines-page-content .imc-body { grid-template-columns: 1fr; gap: 12px; }
+    .routines-page-content .imc-group { padding: 16px; }
+    .routines-page-content .imc-result-box { min-height: 190px; }
+}

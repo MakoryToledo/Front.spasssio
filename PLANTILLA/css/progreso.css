@@ -1,0 +1,792 @@
+/* ==========================================
+   ESTILOS EXCLUSIVOS PARA LA VISTA DE PROGRESO
+   ========================================== */
+
+.page-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 20px;
+}
+
+/* ==========================================
+   1. BLOQUE SUPERIOR: PERFIL (IZQ) + 2x2 TARJETAS (DER)
+   ========================================== */
+.top-summary-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 1.85fr;
+    gap: 18px;
+    margin-bottom: 20px;
+    align-items: stretch;
+}
+
+.user-profile-card {
+    background: linear-gradient(135deg, #0b1d3a 0%, #17325c 100%);
+    color: #ffffff;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    min-width: 0;
+}
+
+.profile-top-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.profile-avatar-circle {
+    width: 66px;
+    height: 66px;
+    background-color: #1e293b;
+    color: #38bdf8;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+    border: 2px solid #334155;
+}
+
+.profile-details-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.profile-details-list h3 {
+    font-size: 1.1rem;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.badge-us {
+    background-color: #0284c7;
+    color: #ffffff;
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+.profile-details-list p {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile-details-list p strong {
+    color: #ffffff;
+}
+
+.profile-dates-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid #1e293b;
+}
+
+.profile-date-box {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 8px 12px;
+}
+
+.profile-date-box span {
+    display: block;
+    font-size: 0.7rem;
+    color: #94a3b8;
+}
+
+.profile-date-box strong {
+    font-size: 0.85rem;
+    color: #ffffff;
+}
+
+/* Columna derecha: 2 filas x 2 columnas */
+.top-right-quad {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto auto;
+    gap: 16px;
+    min-width: 0;
+}
+
+.metric-card {
+    background: linear-gradient(135deg, #0b1d3a 0%, #17325c 100%);
+    color: #ffffff;
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    min-width: 0;
+}
+
+.metric-icon {
+    width: 44px;
+    height: 44px;
+    background-color: rgba(2, 132, 199, 0.2);
+    color: #38bdf8;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.metric-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.metric-info span {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.metric-info h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-top: 2px;
+}
+
+.progreso-panel-card {
+    background: linear-gradient(135deg, #0b1d3a 0%, #17325c 100%);
+    color: #ffffff;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+}
+
+.panel-heading h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.panel-heading p {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+/* Calificaciones */
+.ratings-badges-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.rating-pill {
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: center;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rating-0 { background-color: #334155; }
+.rating-1 { background-color: #0284c7; }
+.rating-2 { background-color: #d97706; }
+.rating-3 { background-color: #dc2626; }
+
+/* Cómo funcionan las coronas */
+.crowns-rules-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+.crowns-rules-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.crowns-rules-list li i {
+    color: #38bdf8;
+}
+
+.crowns-rules-list li strong {
+    color: #ffffff;
+}
+
+/* ==========================================
+   2. TABLA UNIFICADA: CORONAS | RETO SEMANAL | ACT. RECIENTE
+   ========================================== */
+.unified-summary-section {
+    margin-bottom: 22px;
+}
+
+.table-responsive-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 16px;
+    border: 1px solid #1e293b;
+    background: linear-gradient(135deg, #0b1d3a 0%, #17325c 100%);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+.progreso-unified-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #ffffff;
+    table-layout: fixed;
+    min-width: 760px;
+}
+
+.progreso-unified-table thead th {
+    background-color: #132038;
+    color: #ffffff;
+    font-size: 0.96rem;
+    font-weight: 700;
+    text-align: left;
+    padding: 15px 18px;
+    border-bottom: 1px solid #1e293b;
+    border-right: 1px solid #1e293b;
+}
+
+.progreso-unified-table thead th:last-child {
+    border-right: none;
+}
+
+.progreso-unified-table thead th i {
+    color: #38bdf8;
+    margin-right: 7px;
+}
+
+.progreso-unified-table tbody td {
+    padding: 18px;
+    vertical-align: top;
+    border-right: 1px solid #1e293b;
+}
+
+.progreso-unified-table tbody td:last-child {
+    border-right: none;
+}
+
+.cell-crowns,
+.cell-goals {
+    display: table-cell;
+}
+
+.cell-crowns .month-stepper {
+    margin-bottom: 14px;
+}
+
+.goals-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.month-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    padding: 8px 12px;
+    border-radius: 12px;
+}
+
+.stepper-btn {
+    background: transparent;
+    border: none;
+    color: #38bdf8;
+    cursor: pointer;
+    font-size: 0.9rem;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.stepper-btn:hover {
+    background-color: rgba(56, 189, 248, 0.15);
+}
+
+.stepper-title {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: #ffffff;
+}
+
+.crowns-status-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.84rem;
+    color: #94a3b8;
+}
+
+.crowns-status-display strong {
+    color: #ffffff;
+}
+
+.crowns-icons {
+    color: #f59e0b;
+    font-size: 1rem;
+}
+
+.goal-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.goal-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+}
+
+.goal-label span {
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.goal-label strong {
+    color: #ffffff;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 8px;
+    background-color: #1e293b;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background-color: #0284c7;
+    border-radius: 6px;
+}
+
+.activity-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    padding: 9px 12px;
+    border-radius: 10px;
+}
+
+.activity-icon {
+    width: 34px;
+    height: 34px;
+    background-color: rgba(2, 132, 199, 0.2);
+    color: #38bdf8;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.activity-details {
+    flex: 1;
+    margin-left: 10px;
+    min-width: 0;
+}
+
+.activity-details h4 {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.activity-details span {
+    font-size: 0.72rem;
+    color: #94a3b8;
+}
+
+.activity-pts {
+    font-weight: 700;
+    color: #38bdf8;
+    font-size: 0.84rem;
+    margin-left: 8px;
+}
+
+/* ==========================================
+   3. BLOQUE INFERIOR: GRÁFICA DE PROGRESO + PERIODOS
+   ========================================== */
+.analytics-section {
+    background: linear-gradient(135deg, #0b1d3a 0%, #17325c 100%);
+    color: #ffffff;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+.analytics-section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.analytics-tabs {
+    display: flex;
+    gap: 15px;
+    border-bottom: 1px solid #1e293b;
+    padding-bottom: 12px;
+}
+
+.tab-link {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding-bottom: 4px;
+    position: relative;
+    transition: color 0.2s;
+}
+
+.tab-link:hover, .tab-link.active {
+    color: #ffffff;
+}
+
+.tab-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -13px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #0284c7;
+    border-radius: 2px;
+}
+
+.periods-subtitle {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 14px 0 10px 0;
+}
+
+/* 4 cuadritos de periodo */
+.period-filters {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.period-btn {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    color: #94a3b8;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.period-btn:hover, .period-btn.active {
+    background-color: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+}
+
+/* Barra horizontal superior */
+.date-range-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    padding: 10px 16px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+}
+
+.range-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.range-info strong {
+    font-size: 0.9rem;
+    color: #ffffff;
+}
+
+.range-info span {
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+/* Área de gráfica */
+.chart-placeholder-box {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 36px 20px;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #94a3b8;
+    text-align: center;
+}
+
+.chart-placeholder-box i {
+    font-size: 2rem;
+    color: #38bdf8;
+}
+
+.chart-placeholder-box p {
+    font-size: 0.85rem;
+}
+
+/* ==========================================
+   4. ADAPTACIÓN RESPONSIVA
+   ========================================== */
+@media (max-width: 1100px) {
+    .top-summary-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 680px) {
+    .top-right-quad,
+    .period-filters {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .profile-top-row,
+    .profile-dates-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .top-right-quad,
+    .period-filters {
+        grid-template-columns: 1fr;
+    }
+}
+
+.progreso-panel-card {
+    background: #ffffff;
+    color: #1f2937;
+    border-color: #E2E8F0;
+    box-shadow: 0 4px 15px rgba(15, 41, 66, 0.05);
+}
+
+.panel-heading h3,
+.crowns-rules-list li strong {
+    color: #1f2937;
+}
+
+.panel-heading p,
+.crowns-rules-list,
+.crowns-status-display,
+.goal-label span {
+    color: #64748b;
+}
+
+.crowns-rules-list li i,
+.progreso-unified-table thead th i {
+    color: #3976AD;
+}
+
+.rating-pill {
+    color: #334155;
+    border-color: #E2E8F0;
+}
+
+.rating-0 { background-color: #f1f5f9; }
+.rating-1 { background-color: #eaf6fc; color: #075985; }
+.rating-2 { background-color: #fef3c7; color: #92400e; }
+.rating-3 { background-color: #fee2e2; color: #991b1b; }
+
+.table-responsive-wrapper {
+    background: #ffffff;
+    border-color: #E2E8F0;
+    box-shadow: 0 4px 15px rgba(15, 41, 66, 0.05);
+}
+
+.progreso-unified-table {
+    color: #334155;
+}
+
+.progreso-unified-table thead th {
+    background: #f8fafc;
+    color: #1f2937;
+    border-color: #E2E8F0;
+}
+
+.progreso-unified-table tbody td {
+    border-color: #E2E8F0;
+}
+
+.month-stepper,
+.activity-item,
+.date-range-stepper {
+    background: #f8fafc;
+    border-color: #E2E8F0;
+}
+
+.stepper-btn {
+    color: #3976AD;
+}
+
+.stepper-btn:hover {
+    background: #eaf6fc;
+}
+
+.stepper-title,
+.crowns-status-display strong,
+.goal-label strong,
+.activity-details h4,
+.range-info strong {
+    color: #1f2937;
+}
+
+.progress-bar-bg {
+    background: #e2e8f0;
+}
+
+.progress-bar-fill,
+.period-btn:hover,
+.period-btn.active {
+    background-color: #3976AD;
+}
+
+.activity-icon {
+    background: #eaf6fc;
+    color: #253D5B;
+}
+
+.activity-details span,
+.range-info span {
+    color: #64748b;
+}
+
+.activity-pts {
+    color: #253D5B;
+}
+
+.analytics-section {
+    background: #ffffff;
+    color: #1f2937;
+    border-color: #E2E8F0;
+    box-shadow: 0 4px 15px rgba(15, 41, 66, 0.05);
+}
+
+.analytics-section-title,
+.periods-subtitle {
+    color: #1f2937;
+}
+
+.analytics-tabs {
+    border-color: #E2E8F0;
+}
+
+.tab-link {
+    color: #64748b;
+}
+
+.tab-link:hover,
+.tab-link.active {
+    color: #142D4E;
+}
+
+.tab-link.active::after {
+    background-color: #3976AD;
+}
+
+.period-btn {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #475569;
+}
+
+.period-btn:hover,
+.period-btn.active {
+    border-color: #3976AD;
+    color: #ffffff;
+}
+
+.date-range-stepper {
+    background: #f8fafc;
+}
+
+.chart-placeholder-box {
+    background: #f8fafc;
+    border-color: #E2E8F0;
+    color: #64748b;
+}
+
+.chart-placeholder-box i {
+    color: #3976AD;
+}
+
+/* Mobile and tablet layout */
+@media (max-width: 1024px) { .top-summary-grid, .summary-cards-grid, .progreso-top-grid, .progress-main-grid, .progreso-panels-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 768px) {
+  .top-summary-grid, .summary-cards-grid, .progreso-top-grid, .progress-main-grid, .progreso-panels-grid { grid-template-columns: 1fr; }
+  .period-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .metric-card, .progreso-panel-card { min-width: 0; padding: 16px; }
+}

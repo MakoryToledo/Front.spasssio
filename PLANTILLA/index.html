@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spasssio - Dashboard del Cliente</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Enlace a tus archivos CSS externos -->
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/animaciones.css">
+    <link rel="stylesheet" href="css/paleta.css">
+</head>
+<body>
+
+    <!-- OVERLAY MÓVIL PARA CERRAR EL MENÚ AL TOCAR FUERA -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MENÚ LATERAL COMPACTO (ESTILO ICON-ONLY) -->
+    <aside id="sidebar">
+        <div>
+            <div class="sidebar-header">
+                <!-- LOGO DE IMAGEN EN LUGAR DEL RAYO -->
+                <div class="sidebar-logo-icon" title="Spasssio">
+                    <img src="img/logo_spasssio.png" alt="Spasssio Logo" style="width: 28px; height: 28px; object-fit: contain;">
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="javascript:void(0);" class="sidebar-link active" data-target="index" title="Inicio" aria-label="Inicio">
+                    <i class="fa-solid fa-house"></i><span class="sidebar-label">Inicio</span>
+                </a>
+                <a href="javascript:void(0);" class="sidebar-link" data-target="progreso" title="Mi Progreso" aria-label="Mi Progreso">
+                    <i class="fa-solid fa-chart-line"></i><span class="sidebar-label">Progreso</span>
+                </a>
+                <a href="javascript:void(0);" class="sidebar-link" data-target="ranking" title="Ranking Grupal" aria-label="Ranking Grupal">
+                    <i class="fa-solid fa-crown"></i><span class="sidebar-label">Ranking</span>
+                </a>
+                <a href="javascript:void(0);" class="sidebar-link" data-target="ajustes" title="Ajustes" aria-label="Ajustes">
+                    <i class="fa-solid fa-gear"></i><span class="sidebar-label">Configuración</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-footer-container">
+            <a href="javascript:void(0);" title="Cerrar Sesión"><i class="fa-solid fa-right-from-bracket"></i><span class="sidebar-label">Cerrar sesión</span></a>
+        </div>
+    </aside>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="main-wrapper">
+        
+        <!-- BARRA SUPERIOR (ESTÁTICA) -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="back-view-btn" id="backViewBtn" type="button" aria-label="Regresar a la vista anterior" title="Regresar" hidden>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Abrir menú" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+            <div class="topbar-right">
+                <div class="user-badge">
+                    <i class="fa-solid fa-user-circle"></i> US62
+                </div>
+            </div>
+        </header>
+
+        <!-- VISTA DE CONTENIDO -->
+        <div class="content-container dashboard-content">
+            <div class="welcome-header">
+                <h1 class="welcome-title">Bienvenido</h1>
+            </div>
+
+            <!-- TARJETAS DE RESUMEN (KPIs) -->
+            <div class="stats-overview-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-crown"></i></div>
+                    <div class="stat-info">
+                        <h4>Coronas Obtenidas</h4>
+                        <p>2 Coronas</p>
+                        <div class="crown-indicators" aria-label="2 de 3 coronas obtenidas"><i class="fa-solid fa-crown is-earned" aria-hidden="true"></i><i class="fa-solid fa-crown is-earned" aria-hidden="true"></i><i class="fa-solid fa-crown" aria-hidden="true"></i></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-trophy"></i></div>
+                    <div class="stat-info">
+                        <h4>Puntos Totales</h4>
+                        <p>2 Puntos</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="stat-info">
+                        <h4>Grupo Asignado</h4>
+                        <p class="group-name">ALUMNOS UTN</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETAS PRINCIPALES TIPO DASHBOARD -->
+            <div class="cards-grid">
+                <div class="action-card card-rutinas-clickable">
+                    <div class="card-content">
+                        <span class="card-badge"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i> Entrenamiento</span>
+                        <h3>Rutina del día: Cardio Alta Intensidad</h3>
+                        <p>Visualiza tus rutinas de cardio y tono muscular.</p>
+                    </div>
+                    <a href="rutinas.html" class="btn-card" data-target="rutinas">Ver entrenamiento</a>
+                </div>
+
+                <!-- Recomendación Nutricional -->
+                <div class="action-card card-nutricion-clickable" style="cursor: pointer;">
+                    <div class="card-content">
+                        <span class="card-badge">Recomendación nutricional</span>
+                        <h3>Recomendación nutricional</h3>
+                        <p>Optimiza tu dieta para maximizar tus resultados y recuperación.</p>
+                    </div>
+                    <a href="nutricion.html" class="btn-card" data-target="nutricion">Continuar</a>
+                </div>
+
+                <!-- Cuestionario de salud -->
+                <div class="action-card">
+                    <div class="card-content">
+                        <span class="card-badge">Cuestionario de salud</span>
+                        <h3>Cuestionario de salud</h3>
+                        <p>Tu salud nos importa, completa este cuestionario breve.</p>
+                    </div>
+                    <a href="javascript:void(0);" class="btn-card">Continuar</a>
+                </div>
+
+                <!-- Encuesta de satisfacción -->
+                <div class="action-card">
+                    <div class="card-content">
+                        <span class="card-badge">Encuesta de satisfacción</span>
+                        <h3>Encuesta de satisfacción</h3>
+                        <p>Tu opinión es muy importante para mejorar.</p>
+                    </div>
+                    <a href="javascript:void(0);" class="btn-card">Continuar</a>
+                </div>
+
+            </div>
+
+            <!-- NUESTROS BLOGS -->
+            <section class="extra-vertical-section" aria-label="Nuestros Blogs">
+                <div class="extra-section-header">
+                    <h2 class="blogs-main-heading">Nuestros Blogs</h2>
+                    <a href="blogs.html" class="btn-ver-mas-right" data-target="blogs" aria-label="Ver más blogs">
+                      Ver más <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <div class="vertical-cards-list">
+                    <div class="action-card card-blog-info-clickable" data-blog="algo-mas" style="cursor: pointer;">
+                        <div class="card-content"><div class="blog-card-header"><img class="blog-thumbnail" src="img/tono.jpeg" alt="Alimentación saludable"><div class="blog-meta"><span class="blog-category nutrition">Nutrición</span><span>4 min de lectura</span></div></div><h3>5 Consejos para mejorar tu alimentación</h3></div>
+                        <a href="blogs_info.html?blog=algo-mas" class="btn-card btn-ver-blog-info" data-blog="algo-mas">Ver</a>
+                    </div>
+                    <div class="action-card card-blog-info-clickable" data-blog="tips" style="cursor: pointer;">
+                        <div class="card-content"><div class="blog-card-header"><img class="blog-thumbnail" src="img/cardio.jpeg" alt="Actividad cardiovascular"><div class="blog-meta"><span class="blog-category cardio">Cardio</span><span>4 min de lectura</span></div></div><h3>La importancia de la hidratación</h3></div>
+                        <a href="blogs_info.html?blog=tips" class="btn-card btn-ver-blog-info" data-blog="tips">Ver</a>
+                    </div>
+                    <div class="action-card card-blog-info-clickable" data-blog="enterate" style="cursor: pointer;">
+                        <div class="card-content"><div class="blog-card-header"><img class="blog-thumbnail" src="img/especial.jpeg" alt="Recuperación y descanso"><div class="blog-meta"><span class="blog-category nutrition">Nutrición</span><span>4 min de lectura</span></div></div><h3>5 Consejos para mejorar tu recuperación</h3></div>
+                        <a href="blogs_info.html?blog=enterate" class="btn-card btn-ver-blog-info" data-blog="enterate">Ver</a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </div>
+
+    <!-- Enlace al archivo JavaScript de navegación -->
+    <script src="js/navegacion.js"></script>
+    <script>
+        // Permitir que toda la tarjeta de entrenamiento abra el panel de rutinas
+        document.querySelectorAll('.card-rutinas-clickable').forEach(card => {
+            card.addEventListener('click', (e) => {
+                if (!e.target.closest('a')) {
+                    const link = card.querySelector('a.btn-card[data-target="rutinas"]');
+                    if (link) link.click();
+                }
+            });
+        });
+
+        // Permitir que toda la tarjeta de nutrición dispare el evento hacia nutricion.html
+        document.querySelectorAll('.card-nutricion-clickable').forEach(card => {
+            card.addEventListener('click', (e) => {
+                if(e.target.tagName !== 'A') {
+                    const btn = card.querySelector('a[data-target="nutricion"]');
+                    if(btn) btn.click();
+                }
+            });
+        });
+
+        // Navegar a blogs_info.html al hacer clic en los botones "Ver" o tarjetas de los 4 blogs
+        document.querySelectorAll('.card-blog-info-clickable').forEach(card => {
+            const linkBtn = card.querySelector('.btn-ver-blog-info');
+            const blogKey = card.getAttribute('data-blog') || '';
+            const badgeText = card.querySelector('.card-badge')?.textContent.trim() || '';
+            const descText = card.querySelector('.card-content p, .card-content h3')?.textContent.trim() || '';
+
+            const irABlogsInfo = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                try {
+                    sessionStorage.setItem('selectedBlogInfo', JSON.stringify({
+                        key: blogKey,
+                        badge: badgeText,
+                        summary: descText
+                    }));
+                } catch (_) {}
+                window.location.href = linkBtn ? linkBtn.getAttribute('href') : 'blogs_info.html';
+            };
+
+            if (linkBtn) {
+                linkBtn.addEventListener('click', irABlogsInfo);
+            }
+
+            card.addEventListener('click', (e) => {
+                if (!e.target.closest('a')) {
+                    irABlogsInfo(e);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

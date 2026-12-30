@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>SPASSSIO - Mi Progreso</title>
+    <!-- FontAwesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Enlace al archivo CSS independiente -->
+    <link rel="stylesheet" href="css/progreso.css">
+    <link rel="stylesheet" href="css/paleta.css">
+</head>
+<body>
+
+    <!-- CONTENEDOR PRINCIPAL QUE EL SCRIPT DE FETCH BUSCA Y EXTRAE -->
+    <div class="content-container">
+
+        <h1 class="page-title">Progreso General</h1>
+
+        <!-- 1. BLOQUE SUPERIOR: PERFIL (IZQUIERDA) + 2x2 TARJETAS (DERECHA) -->
+        <section class="top-summary-layout">
+
+            <!-- Tarjeta de Información del Usuario -->
+            <div class="user-profile-card">
+                <div class="profile-top-row">
+                    <div class="profile-avatar-circle">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <div class="profile-details-list">
+                        <h3>María <span class="badge-us">US62</span></h3>
+                        <p><i class="fa-solid fa-envelope"></i> maria.utn@correo.com</p>
+                        <p><i class="fa-solid fa-users"></i> Grupo: <strong>Alumnos UTN</strong></p>
+                    </div>
+                </div>
+
+                <div class="profile-dates-row">
+                    <div class="profile-date-box">
+                        <span>Inicio de plan</span>
+                        <strong>01/07/2026</strong>
+                    </div>
+                    <div class="profile-date-box">
+                        <span>Fin de plan</span>
+                        <strong>01/08/2026</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Fila 1 (Minutos / Días Entrenados) + Fila 2 (Calificaciones / Cómo funcionan) -->
+            <div class="top-right-quad">
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fa-solid fa-stopwatch"></i></div>
+                    <div class="metric-info">
+                        <span>Minutos Activos</span>
+                        <h3>480 min</h3>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                    <div class="metric-info">
+                        <span>Días Entrenados</span>
+                        <h3>18 Días</h3>
+                    </div>
+                </div>
+
+                <div class="progreso-panel-card">
+                    <div class="panel-heading">
+                        <h3>Calificaciones</h3>
+                        <p>Intensidad del ejercicio realizado</p>
+                    </div>
+                    <div class="ratings-badges-grid">
+                        <span class="rating-pill rating-0">0 Puntos</span>
+                        <span class="rating-pill rating-1">1 Punto</span>
+                        <span class="rating-pill rating-2">2 Puntos</span>
+                        <span class="rating-pill rating-3">3 Puntos</span>
+                    </div>
+                </div>
+
+                <div class="progreso-panel-card">
+                    <div class="panel-heading">
+                        <h3>Cómo funcionan</h3>
+                        <p>Coronas mensuales según puntos:</p>
+                    </div>
+                    <ul class="crowns-rules-list">
+                        <li><i class="fa-solid fa-crown"></i> 0–14 pts = <strong>1 corona</strong></li>
+                        <li><i class="fa-solid fa-crown"></i> 15–26 pts = <strong>2 coronas</strong></li>
+                        <li><i class="fa-solid fa-crown"></i> 27–38 pts = <strong>3 coronas</strong></li>
+                        <li><i class="fa-solid fa-crown"></i> 39+ pts = <strong>4 coronas</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 2. TABLA UNIFICADA: CORONAS | RETO SEMANAL | ACT. RECIENTE -->
+        <section class="unified-summary-section">
+            <div class="table-responsive-wrapper">
+                <table class="progreso-unified-table">
+                    <thead>
+                        <tr>
+                            <th><i class="fa-solid fa-crown"></i> Coronas</th>
+                            <th><i class="fa-solid fa-bullseye"></i> Reto Semanal</th>
+                            <th><i class="fa-solid fa-clock-rotate-left"></i> Act. Reciente</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <!-- Columna Coronas -->
+                            <td class="cell-crowns">
+                                <div class="month-stepper">
+                                    <button type="button" class="stepper-btn" id="btnPrevCrownMonth" title="Mes anterior">
+                                        <i class="fa-solid fa-chevron-left"></i>
+                                    </button>
+                                    <span class="stepper-title" id="crownMonthLabel">Mes 1</span>
+                                    <button type="button" class="stepper-btn" id="btnNextCrownMonth" title="Mes siguiente">
+                                        <i class="fa-solid fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                                <div class="crowns-status-display">
+                                    <p>Puntos: <strong id="crownPointsValue">2</strong></p>
+                                    <p>Coronas: <span class="crowns-icons" id="crownsIconsContainer"><i class="fa-solid fa-crown"></i> <i class="fa-solid fa-crown"></i></span></p>
+                                </div>
+                            </td>
+
+                            <!-- Columna Reto Semanal -->
+                            <td class="cell-goals">
+                                <div class="goals-stack">
+                                    <div class="goal-item">
+                                        <div class="goal-label">
+                                            <span>Rutinas Completadas</span>
+                                            <strong>4 / 5</strong>
+                                        </div>
+                                        <div class="progress-bar-bg">
+                                            <div class="progress-bar-fill" style="width: 80%;"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="goal-item">
+                                        <div class="goal-label">
+                                            <span>Pausas Activas</span>
+                                            <strong>12 / 15</strong>
+                                        </div>
+                                        <div class="progress-bar-bg">
+                                            <div class="progress-bar-fill" style="width: 75%;"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="goal-item">
+                                        <div class="goal-label">
+                                            <span>Hidratación Diaria</span>
+                                            <strong>2.5 / 3 L</strong>
+                                        </div>
+                                        <div class="progress-bar-bg">
+                                            <div class="progress-bar-fill" style="width: 83%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <!-- Columna Act. Reciente -->
+                            <td class="cell-activity">
+                                <ul class="activity-list">
+                                    <li class="activity-item">
+                                        <div class="activity-icon"><i class="fa-solid fa-person-running"></i></div>
+                                        <div class="activity-details">
+                                            <h4>Cardio Oficina</h4>
+                                            <span>Ayer • 30 min</span>
+                                        </div>
+                                        <span class="activity-pts">+120 pts</span>
+                                    </li>
+                                    <li class="activity-item">
+                                        <div class="activity-icon"><i class="fa-solid fa-child-reaching"></i></div>
+                                        <div class="activity-details">
+                                            <h4>Pausa Activa</h4>
+                                            <span>Hace 2 días • 15 min</span>
+                                        </div>
+                                        <span class="activity-pts">+50 pts</span>
+                                    </li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 3. BLOQUE INFERIOR: GRÁFICA DE PROGRESO Y PERIODOS -->
+        <section class="analytics-section">
+
+            <h2 class="analytics-section-title">Gráfica de progreso</h2>
+
+            <!-- Pestañas superiores -->
+            <div class="analytics-tabs">
+                <button type="button" class="tab-link active" data-analytics-tab="grafica">Gráfica de progreso</button>
+                <button type="button" class="tab-link" data-analytics-tab="notas">Notas</button>
+            </div>
+
+            <!-- Vista: Gráfica de progreso -->
+            <div class="analytics-tab-content active" id="tabGrafica">
+                <h4 class="periods-subtitle">Periodo</h4>
+
+                <div class="period-filters">
+                    <button type="button" class="period-btn active" data-period="semanal">Semanal</button>
+                    <button type="button" class="period-btn" data-period="resumen-mensual">Resumen Mensual</button>
+                    <button type="button" class="period-btn" data-period="mensual">Mensual</button>
+                    <button type="button" class="period-btn" data-period="anual">Anual</button>
+                </div>
+
+                <!-- Barra horizontal de rango de fechas -->
+                <div class="date-range-stepper">
+                    <button type="button" class="stepper-btn" id="btnPrevRange" title="Periodo anterior">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div class="range-info">
+                        <strong id="rangeTitle">Semana 2</strong>
+                        <span id="rangeDates">22/07/2026 - 28/07/2026</span>
+                    </div>
+                    <button type="button" class="stepper-btn" id="btnNextRange" title="Periodo siguiente">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Contenedor de gráfica -->
+                <div class="chart-placeholder-box" id="chartDataContainer">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <p>No hay datos registrados para esta vista.</p>
+                </div>
+            </div>
+
+            <!-- Vista: Notas -->
+            <div class="analytics-tab-content" id="tabNotas" style="display: none;">
+                <h4 class="periods-subtitle">Notas del Entrenador y Seguimiento</h4>
+                <div class="chart-placeholder-box">
+                    <i class="fa-regular fa-note-sticky"></i>
+                    <p>Aún no tienes notas registradas en este periodo.</p>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- PANEL DESPLEGABLE DE NOTIFICACIONES -->
+    <div class="bell-modal-overlay" id="bellModalOverlay"></div>
+    <aside class="bell-drawer" id="bellDrawer">
+        <div class="drawer-header">
+            <h3>Notificaciones</h3>
+            <button class="btn-close-drawer" id="btnCloseBell"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body">
+            <div class="notification-item">
+                <h4>¡Nuevo logro desbloqueado!</h4>
+                <p>Completaste más del 80% de tus metas esta semana.</p>
+            </div>
+        </div>
+    </aside>
+
+    <script>
+        const btnBell = document.getElementById('btnBell');
+        const bellDrawer = document.getElementById('bellDrawer');
+        const bellOverlay = document.getElementById('bellModalOverlay');
+        const btnCloseBell = document.getElementById('btnCloseBell');
+
+        if (btnBell) {
+            btnBell.addEventListener('click', () => {
+                bellDrawer.classList.add('active');
+                bellOverlay.classList.add('active');
+            });
+        }
+        const cerrarBellModal = () => {
+            bellDrawer.classList.remove('active');
+            bellOverlay.classList.remove('active');
+        };
+        if (btnCloseBell) btnCloseBell.addEventListener('click', cerrarBellModal);
+        if (bellOverlay) bellOverlay.addEventListener('click', cerrarBellModal);
+    </script>
+
+</body>
+</html>

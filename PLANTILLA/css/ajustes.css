@@ -1,0 +1,239 @@
+/* ==========================================
+   ESTILOS EXCLUSIVOS PARA LA VISTA DE AJUSTES
+   ========================================== */
+
+.page-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 25px;
+}
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.settings-card {
+    background-color: #ffffff;
+    color: #1f2937;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card-full-width {
+    grid-column: span 2;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 12px;
+}
+
+.icon-title {
+    font-size: 1.2rem;
+    color: #0284c7;
+}
+
+.card-header h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* Campos de formulario */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    color: #4b5563;
+    font-weight: 600;
+}
+
+.input-field {
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    color: #111827;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-field:focus {
+    border-color: #3976AD;
+    box-shadow: 0 0 0 3px rgba(57, 118, 173, 0.14);
+}
+
+.btn-save {
+    background-color: #3976AD;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-save:hover {
+    background-color: #253D5B;
+}
+
+/* Items tipo Toggle (Interruptores) */
+.toggle-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    padding: 14px 16px;
+    border-radius: 12px;
+}
+
+.toggle-info span {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #111827;
+    display: block;
+}
+
+.toggle-info p {
+    font-size: 0.8rem;
+    color: #4b5563;
+    margin-top: 2px;
+}
+
+/* Switch Styles */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.switch input { 
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #cbd5e1;
+    transition: .3s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 4px;
+    bottom: 4px;
+    background-color: #ffffff;
+    transition: .3s;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+input:checked + .slider {
+    background-color: #3976AD;
+}
+
+input:checked + .slider:before {
+    transform: translateX(24px);
+}
+
+/* Sección de Seguridad */
+.security-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    padding: 16px;
+    border-radius: 12px;
+    gap: 16px;
+}
+
+.security-info h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.security-info p {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.btn-outline {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #142D4E;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-outline:hover {
+    background-color: #eaf6fc;
+    border-color: #3976AD;
+    color: #075985;
+}
+
+/* Adaptación Responsiva */
+@media (max-width: 900px) {
+    .settings-grid {
+        grid-template-columns: 1fr;
+    }
+    .card-full-width {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 520px) {
+    .settings-card {
+        padding: 20px;
+    }
+
+    .security-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+.btn-save:focus-visible,
+.btn-outline:focus-visible {
+    outline: 3px solid rgba(57, 118, 173, 0.3);
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .settings-grid { grid-template-columns: 1fr; }
+  .settings-card input, .settings-card select, .settings-card textarea { width: 100%; min-width: 0; font-size: 16px; }
+  .settings-card .btn-save, .security-actions .btn-outline { width: 100%; }
+}
+@media (max-width: 600px) { .security-actions { width: 100%; align-items: stretch; flex-direction: column; } }
